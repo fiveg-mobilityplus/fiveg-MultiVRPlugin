@@ -3,13 +3,13 @@
 Unreal Engine 5 插件，提供 **大空間多人 VR（Location-Based VR）** 所需的定位、連線與 XR 週邊整合。
 針對 Meta Quest 3 / 3S / Pro（Android arm64）與 Win64 編輯器開發環境設計。
 
-本 repo 提供的是**已經建置好的插件**：放進你的專案、照[安裝步驟](#安裝步驟)設定後，就能在編輯器使用、打包 Android APK 與 Win64 content server，不需要自己編譯插件。
+放進專案、照[安裝步驟](#安裝步驟)設定後，就能在編輯器使用、打包 Android APK 與 Win64 content server。
 
-> **第一次接觸本系統？** 先讀 [先認識這個系統](#先認識這個系統)，10 分鐘內就能知道整套系統怎麼運作、你要做哪些事。後面的章節是安裝步驟與技術參考，需要時再查。
+> **第一次接觸本系統？** 先讀 [先認識這個系統](#先認識這個系統)，10 分鐘內就能知道整套系統怎麼運作、開發者要做哪些事。後面的章節是安裝步驟與技術參考，需要時再查。
 
 主要能力：
 
-- **Aruco / Markerless SLAM 重定位**：讀取頭盔左右眼透視相機影像，以 OpenCV + Aruco（或 RTAB-Map markerless）計算世界座標，把 VR 場景對齊到真實場地。
+- **Aruco / Markerless SLAM 重定位**：讀取頭盔左右眼透視相機影像，以視覺 SLAM 技術計算世界座標，把 VR 場景對齊到真實場地。
 - **WebSocket / UDP 連線**：與後台（Local Server）交換房間、玩家位置、遊戲狀態、緊急事件等訊息。
 - **鄰近玩家同步**：以 `proximity_update` 廣播他人位置，供 avatar 或防碰撞提示使用。
 - **Meta XR 整合**：Passthrough 動態透明度（靠近牆、柱自動開透視）、Eye Tracking、Face Tracking。
@@ -42,7 +42,9 @@ Unreal Engine 5 插件，提供 **大空間多人 VR（Location-Based VR）** �
 
 ### 這套系統在做什麼
 
-玩家戴著 Meta Quest 頭盔，在一個**真實的場地**裡走動，頭盔裡看到的是**虛擬場景**，而且虛擬的牆、柱子跟真實的牆、柱子位置完全重疊；多位玩家在同一個場地裡，彼此看得到對方的位置。
+玩家戴著系統支援的頭盔，在一個**真實的場地**裡走動，頭盔裡看到的是**虛擬場景**；多位玩家在同一個場地裡，彼此看得到對方的位置。
+
+插件負責讓頭盔知道自己在真實場地的哪裡，並讓虛擬場景的座標與真實場地一致。
 
 要做到這件事，需要解決三個問題，本插件都處理好了：
 
@@ -70,20 +72,20 @@ Unreal Engine 5 插件，提供 **大空間多人 VR（Location-Based VR）** �
                                                     └──────────────────────┘
 ```
 
-| 名詞 | 是什麼 | 誰負責 |
-|------|--------|--------|
-| **後台**（Local Server / fiveg-local） | 跑在場地電腦上的伺服器。管理房間、轉發玩家位置、提供地圖與標定檔、派發開始 / 結束指令 | 系統方提供 |
-| **操作頁面** | 工作人員用來建立房間、開始 / 暫停 / 結束遊戲的網頁 | 系統方提供 |
-| **Lobby** | 頭盔上的待機 App，開機自動啟動，等後台通知後啟動遊戲 App。**不使用本插件** | 系統方提供 |
-| **Content**（遊戲 App） | 你們開發的 UE 遊戲，打包成 Android APK 裝在頭盔上。**使用本插件**做定位與連線 | **你們開發** |
-| **Content Server**（遊戲伺服器） | 你們遊戲的 UE Dedicated Server，跑在電腦上，負責多人遊戲同步。**使用本插件**連後台 | **你們開發** |
-| **ArUco marker** | 貼在場地上的黑白方塊圖案，每一顆有自己的編號 | 現場佈置 |
-| **地圖**（Aruco 地圖） | 記錄每一顆 marker 在場地裡的位置，存在後台，用一個代號（`MapName`）取用 | 系統方量測建立 |
-| **標定檔** | 頭盔相機的鏡頭參數，存在後台，插件自動下載 | 系統方提供 |
-| **首次定位** | 遊戲開始時第一次對齊場地，決定虛擬場景的朝向。玩家要**正對牆上的 marker 站穩 1～2 秒** | 插件自動處理 |
-| **Passthrough（透視）** | 頭盔顯示真實世界的畫面。插件會在玩家靠近牆、柱時自動打開，避免撞到 | 插件自動處理 |
-| **MultiVRGIS** | 插件的主要入口（藍圖搜尋「Multi VRGIS」），所有連線、定位功能都從這裡呼叫 | — |
-| **MultiVR Component** | 掛在玩家 Pawn 上的元件，負責把定位結果套用到玩家位置 | — |
+| 名詞 | 說明 |
+|------|------|
+| **後台**（Local Server / fiveg-local） | 跑在場地電腦上的伺服器。管理房間、轉發玩家位置、提供地圖與標定檔、派發開始 / 結束指令 |
+| **操作頁面** | 工作人員用來建立房間、開始 / 暫停 / 結束遊戲的網頁 |
+| **Lobby** | 頭盔上的待機 App，開機自動啟動，等後台通知後啟動遊戲 App。由系統方另外提供 |
+| **Content**（遊戲 App） | 開發者製作的 UE 遊戲，打包成 Android APK 裝在頭盔上。**使用本插件**做定位與連線 |
+| **Content Server**（遊戲伺服器） | 開發者遊戲的 UE Dedicated Server，跑在電腦上，負責多人遊戲同步。**使用本插件**連後台 |
+| **ArUco marker** | 貼在場地上的黑白方塊圖案，每一顆有自己的編號 |
+| **地圖**（Aruco 地圖） | 記錄每一顆 marker 在場地裡的位置，存在後台，用一個代號（`MapName`）取用 |
+| **標定檔** | 頭盔相機的鏡頭參數，存在後台，插件自動下載 |
+| **首次定位** | 遊戲開始時第一次對齊場地，決定虛擬場景的朝向。玩家要**正對牆上的 marker 站穩 1～2 秒** |
+| **Passthrough（透視）** | 頭盔顯示真實世界的畫面。插件會在玩家靠近牆、柱時自動打開，避免撞到 |
+| **MultiVRGIS** | 插件的主要入口（藍圖搜尋「Multi VRGIS」），所有連線、定位功能都從這裡呼叫 |
+| **MultiVR Component** | 掛在玩家 Pawn 上的元件，負責把定位結果套用到玩家位置 |
 
 ### 一場遊戲從頭到尾發生什麼事
 
@@ -94,7 +96,7 @@ Unreal Engine 5 插件，提供 **大空間多人 VR（Location-Based VR）** �
 5. **遊戲進行中**：插件持續用 marker 校正玩家位置，並把位置傳給後台、接收其他玩家的位置（`OnDetectNearbyUsers`）。工作人員可以在操作頁面開始、暫停遊戲，或發出緊急警報。
 6. **結束**：工作人員按結束，插件發出 `WSMessage_CloseGame` 事件，遊戲 App 結束，頭盔回到 Lobby。
 
-### 你要做的事（開發者清單）
+### 開發者要做的事
 
 | 步驟 | 做什麼 | 看哪一節 |
 |------|--------|----------|
@@ -106,7 +108,7 @@ Unreal Engine 5 插件，提供 **大空間多人 VR（Location-Based VR）** �
 | 6 | 打包 Android APK 與 Win64 Server | [Android 打包注意事項](#android-打包注意事項) |
 | 7 | （選用）調整效能設定 | [效能設定](#效能設定) |
 
-> 有現成範例可以照著做：**example 專案**（UE 5.8）的 `BP_XRPawn`（頭盔端）、`BP_XRGameMode`（遊戲伺服器端）已經把上面 2～5 步都接好了。
+> 2～5 步可參照範例專案：**example 專案**（UE 5.8）的 `BP_XRPawn`（頭盔端）、`BP_XRGameMode`（遊戲伺服器端）。
 
 ---
 
@@ -114,8 +116,8 @@ Unreal Engine 5 插件，提供 **大空間多人 VR（Location-Based VR）** �
 
 | 項目 | 需求 |
 |------|------|
-| Unreal Engine | **原始碼版** UE 5.3.2 或 UE 5.8.4（不支援 Epic Launcher 版）。交付包分版本提供，請使用與引擎相同版本的包 |
-| 引擎 BuildId | 引擎的 `Engine\Build\Build.version` 必須加上交付包指定的 BuildId（見[安裝步驟](#安裝步驟)） |
+| Unreal Engine | **原始碼版** UE 5.3.2 或 UE 5.8.4（不支援 Epic Launcher 版）。插件分版本提供，請使用與引擎相同版本的 branch |
+| 引擎 BuildId | 引擎的 `Engine\Build\Build.version` 必須加上插件指定的 BuildId（見[安裝步驟](#安裝步驟)） |
 | 專案 | **C++ 專案**（純藍圖專案先在編輯器 `Tools → New C++ Class` 隨便加一個 class 就會變成 C++ 專案）；打包 content server 需要 Server Target（`<專案>Server.Target.cs`，見安裝步驟 4） |
 | 目標平台 | Android（arm64-v8a）為主，Win64 可在編輯器內開發；content server 只支援 Win64 |
 | HMD | Meta Quest 3 / 3S / Quest Pro；HTC 裝置走 LBS 模式（`IsHTCLBS`） |
@@ -128,7 +130,7 @@ Unreal Engine 5 插件，提供 **大空間多人 VR（Location-Based VR）** �
 
 > **版本對應的 branch**：`main` = UE 5.8.4、`5.3.2` = UE 5.3.2。請 checkout 與你引擎相同版本的 branch。
 >
-> 外掛在 repo 的 `Plugins/MultiVR`，裡面附的 `README.md` 與 `AGENT_INSTALL.md` 寫有該版本**實際的 BuildId**，請以那份為準。
+> 插件在 repo 的 `Plugins/MultiVR`，裡面附的 `README.md` 與 `AGENT_INSTALL.md` 寫有該版本**實際的 BuildId**，請以那份為準。
 
 1. **設定引擎 BuildId**
    打開 `<引擎>\Engine\Build\Build.version`，在最後一個欄位後面加上一行（前一行要補逗號）：
@@ -138,13 +140,13 @@ Unreal Engine 5 插件，提供 **大空間多人 VR（Location-Based VR）** �
    	"MajorVersion": 5,
    	...（原本的欄位不動）...
    	"BranchName": "++UE5+Release-5.x",
-   	"BuildId": "<交付包 README 內的 BuildId>"
+   	"BuildId": "<插件 README 內的 BuildId>"
    }
    ```
 
    每台要開這個專案的電腦都要做。插件只能在 BuildId 相同的引擎上載入，沒設定的話開專案會出現「模組遺失」並要求重新編譯。
 
-2. **放入外掛**
+2. **放入插件**
    把 repo 裡整個 `Plugins/MultiVR` 資料夾複製到 `<專案>\Plugins\MultiVR`。已有舊版時，先整個刪除再放入，不要混用新舊檔案。
 
 3. **補上 markerless 相依檔（從 git 取得時必做）**
@@ -188,7 +190,7 @@ Unreal Engine 5 插件，提供 **大空間多人 VR（Location-Based VR）** �
    <引擎>\Engine\Build\BatchFiles\Build.bat <專案>Editor Win64 Development -Project="<專案>.uproject" -WaitMutex
    ```
 
-   第一行通常只會更新清單檔，約數十秒。完成後 `<引擎>\Engine\Binaries\Win64\UnrealEditor.modules` 的 BuildId 應該等於交付包的值。
+   第一行通常只會更新清單檔，約數十秒。完成後 `<引擎>\Engine\Binaries\Win64\UnrealEditor.modules` 的 BuildId 應該等於插件 README 內的值。
 
 7. **開啟專案**，確認沒有出現「模組遺失或由不同引擎版本建置」的對話框。
 
@@ -207,6 +209,7 @@ Unreal Engine 5 插件，提供 **大空間多人 VR（Location-Based VR）** �
 Plugins/MultiVR/
 ├─ MultiVR.uplugin
 ├─ README.md / AGENT_INSTALL.md   本版本的安裝說明（含 BuildId）
+├─ AGENT_NODES.md                 藍圖節點說明（給 AI 程式助理用，可請助理依此協助串接）
 ├─ Binaries/ , Intermediate/      建置好的插件檔案（不可刪、不可改）
 ├─ Content/                       插件附帶的素材與編輯器工具（Galaxy 素材庫）
 ├─ Include/ , Library/            插件需要的函式庫（RTAB-Map / PCL / Boost 要另外下載，見安裝步驟 3）
@@ -260,7 +263,7 @@ StartSystem(
 
 至少綁定以下事件：
 
-| 事件 | 什麼時候發生 | 你通常要做什麼 |
+| 事件 | 觸發時機 | 事件行為 |
 |------|--------------|----------------|
 | `OnSystemReady` | 首次定位完成 | 顯示開始畫面、允許玩家開始遊戲 |
 | `OnDetectNearbyUsers` | 收到其他玩家的位置（持續觸發） | 用 `Clientid` 生成 / 移動其他玩家的角色 |
@@ -274,7 +277,7 @@ StartSystem(
 
 | 角色 | 執行於 | 說明 |
 |------|--------|------|
-| **Lobby**（`com.quest.lobby`） | 頭盔 | 獨立的 Android App（**不使用本插件**），開機自動啟動，等後台派發遊戲後用 Android Intent 啟動 Content APK |
+| **Lobby**（`com.quest.lobby`） | 頭盔 | 由系統方另外提供的 Android App，開機自動啟動，等後台派發遊戲後用 Android Intent 啟動 Content APK |
 | **Content** | 頭盔 | 使用本插件的 UE 遊戲 APK，以 `vr_headset` 身分連後台、以 client 身分連 content server |
 | **Content Server** | Win64 Dedicated Server | 使用本插件的 UE 遊戲伺服器，以 `game_backend` 身分連後台，由後台啟動 |
 
@@ -333,7 +336,7 @@ StartSystem(
 >
 > Lobby 與 Content 在同一台頭盔共用同一個 IPv4 作為 `clientId`，同一時間只能有一方連著後台；Lobby 會在啟動 Content 前先斷線，Content 結束後再重連。Lobby 的細節（安裝、watchdog、kiosk 設定）見 Lobby 專案的 README。
 >
-> `WSMessage_StartGame` 是舊流程（Lobby 也用本插件時）使用的事件，目前的 Lobby App 架構下 Content 不需要綁定。
+> `WSMessage_StartGame` 是舊流程使用的事件，目前的 Lobby 架構下 Content 不需要綁定。
 
 **Content Server 端**：
 
@@ -435,7 +438,7 @@ StartSystem(
 
 | 事件 | 參數 |
 |------|------|
-| `WSMessage_StartGame` | `roomid, execPath, ip, port`：舊流程用（Lobby 也使用本插件時）。目前 Lobby 是獨立 App，Content 改由命令列取得參數，見 [Lobby → Content 流程](#4-lobby--content-流程多人遊戲) |
+| `WSMessage_StartGame` | `roomid, execPath, ip, port`：舊流程用。目前 Content 改由命令列取得參數，見 [Lobby → Content 流程](#4-lobby--content-流程多人遊戲) |
 
 ### Content（頭盔端）
 
@@ -650,10 +653,10 @@ StartSystem(
 
 | 症狀 | 可能原因 / 處理 |
 |------|-----------------|
-| 開專案時說 MultiVR 模組遺失、要求重新編譯 | 引擎 BuildId 不是交付包指定的值。檢查安裝步驟 1，再做一次步驟 6（兩行都要跑） |
+| 開專案時說 MultiVR 模組遺失、要求重新編譯 | 引擎 BuildId 不是插件指定的值。檢查安裝步驟 1，再做一次步驟 6（兩行都要跑） |
 | 打包時 `Missing precompiled manifest` | 安裝步驟 4 沒做，或 `Plugins\MultiVR\Intermediate` 被刪除 |
-| Server 連結時 `LNK2011` / `LNK1120` | 使用了舊版交付包，請改用最新版 |
-| 引擎版本與交付包不符 | 每個交付包只能用於對應的引擎版本（5.3.2 / 5.8.4），請索取對應版本 |
+| Server 連結時 `LNK2011` / `LNK1120` | 使用了舊版插件，請改用最新版 |
+| 引擎版本與插件不符 | 每個版本的插件只能用於對應的引擎版本（5.3.2 / 5.8.4），請切換到對應的 branch |
 | 裝置一啟動就閃退，log 有 `UnsatisfiedLinkError: libomp.so` | `libomp.so` 未打包，確認 `Plugins\MultiVR\Library` 完整並重新打包 |
 | `calibration not exist` / `aruco map not exist` | 後台沒有該 `deviceType` 的標定檔或該 `MapName` 的地圖，向後台確認代號 |
 | 開場定位很久才完成 | 看 `[first-init]` log：「無 marker」或「地板」多 → 請正對牆面 marker；「未站定」多 → 請站穩；「雙眼不一致」多 → 靠近 marker 一點再試 |
