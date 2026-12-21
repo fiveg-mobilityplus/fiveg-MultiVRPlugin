@@ -6,13 +6,13 @@
 
 | 項目 | 需求 |
 |------|------|
-| Unreal Engine | **原始碼版** UE 5.3.2 或 UE 5.8.4（不支援 Epic Launcher 版）。交付包分版本提供，請使用與引擎相同版本的包 |
-| 引擎 BuildId | 引擎的 `Engine\Build\Build.version` 必須加上交付包指定的 BuildId（見[安裝步驟](#安裝步驟)） |
+| Unreal Engine | **原始碼版** UE 5.8.4（不支援 Epic Launcher 版） |
+| 引擎 BuildId | 引擎的 `Engine\Build\Build.version` 必須加上 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md) 指定的 BuildId（見[安裝步驟](#安裝步驟)） |
 | 專案 | **C++ 專案**（純藍圖專案先在編輯器 `Tools → New C++ Class` 隨便加一個 class 就會變成 C++ 專案）；打包 content server 需要 Server Target（`<專案>Server.Target.cs`，見安裝步驟 4） |
 | 目標平台 | Android（arm64-v8a）為主，Win64 可在編輯器內開發；content server 只支援 Win64 |
 | HMD | Meta Quest 3 / 3S / Quest Pro；HTC 裝置走 LBS 模式（`IsHTCLBS`） |
-| 相依插件 | **Meta XR 插件（`OculusXR`）必須放在專案的 `Plugins` 並啟用**（與引擎版本對應的版本）；`AndroidPermission` 由 MultiVR 自動啟用 |
-| Android | SDK、JDK 17；NDK 版本依引擎：**UE 5.3.2 用 r25b、UE 5.8.4 用 r27c** |
+| 相依插件 | **Meta XR 插件（`OculusXR` 1.207.0）必須放在專案的 `Plugins` 並啟用**，repo 已附在 `Plugins/MetaXR`，不需要另外向 Meta 下載；`AndroidPermission` 由 MultiVR 自動啟用 |
+| Android | SDK、**NDK r27c**、JDK 17 |
 
 ---
 
@@ -26,9 +26,9 @@
 
 [![插件安裝流程。依序設定 BuildId、複製插件、核對相依檔、設定 Target、啟用插件、建置與驗證。](../images/multivr/installation-flow.svg)](../images/multivr/installation-flow.svg)
 
-圖中的編號對應下方七個操作步驟。完整 zip 若已包含 Android 相依檔，核對完第 3 步即可繼續。
+圖中的編號對應下方七個操作步驟。
 
-開始前，向系統方確認交付包版本與 BuildId。上頭盔測試前，另備妥可連線的後台 IP、連接埠、測試房間代號、場地地圖代號，以及與地圖相符的牆面 marker。
+BuildId 寫在 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md)。上頭盔測試前，另備妥可連線的後台 IP、連接埠、測試房間代號、場地地圖代號，以及與地圖相符的牆面 marker。
 
 1. **設定引擎 BuildId**
    打開 `<引擎>\Engine\Build\Build.version`，在最後一個欄位後面加上一行（前一行要補逗號）：
@@ -38,17 +38,17 @@
      "MajorVersion": 5,
      ...（原本的欄位不動）...
      "BranchName": "++UE5+Release-5.x",
-     "BuildId": "<交付包 README 內的 BuildId>"
+     "BuildId": "<Plugins/MultiVR/README.md 內的 BuildId>"
    }
    ```
 
    每台要開這個專案的電腦都要做。插件只能在 BuildId 相同的引擎上載入，沒設定的話開專案會出現「模組遺失」並要求重新編譯。
 
 2. **放入外掛**
-   把交付包裡整個 `Plugins/MultiVR` 資料夾複製到 `<專案>\Plugins\MultiVR`。已有舊版時，先整個刪除再放入，不要混用新舊檔案。
+   把 repo 裡的 `Plugins/MultiVR` 與 `Plugins/MetaXR` 兩個資料夾，整個複製到 `<專案>\Plugins\MultiVR` 與 `<專案>\Plugins\MetaXR`。已有舊版時，先整個刪除再放入，不要混用新舊檔案。
 
-3. **補上 markerless 相依檔（依交付包內容）**
-   RTAB-Map / PCL / Boost 的標頭與函式庫太大（約 3.2 GB），若交付包缺少下列檔案，請另外下載。**沒補上的話 Android 打包會失敗**。
+3. **補上 markerless 相依檔**
+   RTAB-Map / PCL / Boost 的標頭與函式庫（含 `libomp.so`）太大（約 3.2 GB），**repo 沒有附，一定要另外下載**。沒補上的話 Android 打包會失敗。
 
    1. 下載 Include 包：https://drive.google.com/file/d/1QTqyZEEMALUr-rLC0KLCdpFL1AuSgw1J/view?usp=sharing
       解壓到 `<專案>\Plugins\MultiVR\Include\Android\include`
@@ -56,7 +56,6 @@
       解壓到 `<專案>\Plugins\MultiVR\Library\Android\libs` 並覆蓋
 
    完成後應該有 `Include\Android\include\rtabmap`、`pcl`、`boost` 三個資料夾，以及 `Library\Android\libs\arm64-v8a\librtabmap_core.a`。
-   （若拿到的是系統方直接給的完整 zip，裡面已經包含，這步可略過。）
 
 4. **修改 Target**
    在專案的 Game Target（`<專案>.Target.cs`）與 Server Target（`<專案>Server.Target.cs`）建構式內都加上：
@@ -78,7 +77,7 @@
    ]
    ```
 
-   Meta XR 插件本身要另外放進 `<專案>\Plugins\MetaXR`（使用與引擎版本對應的版本）。
+   Meta XR 插件在步驟 2 已經從 repo 複製進專案，第一次建置時會一併編譯。
 
 6. **建置一次編輯器**
    依序執行（先引擎、再專案；只建專案的話，引擎的 BuildId 不會更新）：
@@ -97,7 +96,7 @@
 - **不要刪除 `Plugins\MultiVR\Intermediate` 和 `Plugins\MultiVR\Binaries`**：插件打包要用到裡面的檔案，刪了就無法打包。清理專案時只刪專案自己的 `Intermediate`、`Binaries`。
 - 不要對 MultiVR 執行 Rebuild，也不要在出現「是否重新編譯 MultiVR」時按「是」：插件是建置好的，重新編譯一定失敗。出現這個對話框代表 BuildId 沒設對，回頭檢查步驟 1 和步驟 6。
 - 不要手動修改 `Plugins\MultiVR\Binaries\Win64\UnrealEditor.modules`。
-- 不要用其他來源的 OpenCV / RTAB-Map / PCL / Boost 替換 `Include` / `Library`：只用交付包內附的檔案與上面兩個下載包，版本不符會連結錯誤或閃退。
+- 不要用其他來源的 OpenCV / RTAB-Map / PCL / Boost 替換 `Include` / `Library`：只用 repo 內附的檔案與上面兩個下載包，版本不符會連結錯誤或閃退。
 
 ---
 

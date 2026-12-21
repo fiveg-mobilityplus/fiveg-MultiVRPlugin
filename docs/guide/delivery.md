@@ -36,7 +36,7 @@
 其他：
 
 - 只支援 **arm64-v8a**，Texture 格式建議 ASTC。
-- NDK 版本依引擎：UE 5.3.2 用 r25b、UE 5.8.4 用 r27c。
+- NDK 使用 r27c。
 - 執行期會先請求 Android 權限，權限未過前連線會先擱置，取得後自動續連。
 - 標定檔與地圖檔每次啟動時由插件自動從後台下載，不需要放進專案。
 - 若用 `-CookAll` 打包，可在 `DefaultGame.ini` 的 `[/Script/UnrealEd.ProjectPackagingSettings]` 加入 `+DirectoriesToNeverCook=(Path="/MultiVR/EUW")`，排除編輯器工具 Widget。
