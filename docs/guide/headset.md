@@ -4,7 +4,7 @@
 
 ## 範例專案對照
 
-若已從系統方取得 UE 5.8 的 **example 專案**，在 Unreal Editor 的 Content Browser 搜尋下列資產名稱，開啟 Blueprint 對照自己的專案。建議照實際整合進度分三次看。
+範例專案（UE 5.8.4 的 **example 專案**）的下載與安裝見 [README 的「範例專案」](../../README.md#範例專案)，可以手動安裝，也可以交給 AI agent。安裝好之後，在 Unreal Editor 的 Content Browser 搜尋下列資產名稱，開啟 Blueprint 對照自己的專案。建議照實際整合進度分三次看。
 
 | 什麼時候看 | 打開哪個 Blueprint | 看哪一段、怎麼用 |
 |---|---|---|
