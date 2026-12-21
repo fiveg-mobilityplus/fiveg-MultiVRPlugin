@@ -60,7 +60,7 @@
 範例專案（example，UE 5.8.4）示範如何在遊戲裡接入 MultiVR：ArUco 定位、多人連線、Content Server、遊戲流程控制、語系切換、緊急警報。藍圖都在專案裡，裝好之後可以直接打包到頭盔。
 
 - 下載：[MultiVR_Example_UE5.8.4.zip](https://drive.google.com/file/d/1wdecwfus1IgNC5ZNYjOAZMp5GZh0EF3W/view?usp=sharing)（Google Drive）
-- zip 不含 MultiVR 插件與 Meta XR 插件，安裝時會從本 repo 複製 `Plugins/MultiVR`，Meta XR 請自行從 Meta 取得。
+- zip 不含 MultiVR 插件與 Meta XR 插件，安裝時從本 repo 複製 `Plugins/MultiVR` 與 `Plugins/MetaXR`（Meta XR 1.207.0，UE 5.8 版）。
 
 安裝有兩種方式，擇一即可。
 
@@ -70,7 +70,7 @@
 
 | 檔案 | 位置 | 用途 |
 |---|---|---|
-| `AGENT_SETUP.md` | 範例專案的根目錄（`example/`） | 架設範例專案：安裝插件 → 放入 markerless 依賴與 Meta XR → 建置 → 打包 APK 與 Content Server → 裝到頭盔 |
+| `AGENT_SETUP.md` | 範例專案的根目錄（`example/`） | 架設範例專案環境：安裝 MultiVR → 放入 markerless 依賴與 Meta XR → 建置編輯器，做到能開啟專案為止。**打包與裝到頭盔由你自己照範例專案的 README 做** |
 | `AGENT_INSTALL.md` | 本 repo 的 `Plugins/MultiVR/` | 只把 MultiVR 插件裝進**你自己的專案**（不含範例專案、不含打包）。`AGENT_SETUP.md` 安裝插件時也是照這份做 |
 
 **1. 先準備好這些（agent 不會幫你下載）**
@@ -79,9 +79,6 @@
 - 本 repo（clone 或下載 ZIP 後解壓）
 - 範例專案 zip，**先自己解壓**到一般資料夾
 - markerless 依賴的 Include 包與 Library 包（下載連結在[安裝步驟](docs/guide/installation.md#安裝步驟)）
-- Meta XR 插件（UE 5.8 對應版本）
-- Android SDK、NDK r27c、JDK 17
-- 要裝到頭盔的話：用 USB 接上頭盔，並在頭盔上允許 USB 偵錯
 
 **2. 叫 agent 開始**
 
@@ -100,17 +97,14 @@ agent 開始前會一次問完下列資訊，依你的電腦回答：
 | 引擎根目錄 | `D:\UE_5.8.4` |
 | 本 repo 的位置 | `D:\git\fiveg-MultiVRPlugin` |
 | Include 包、Library 包的位置 | `D:\Downloads\include.zip`、`D:\Downloads\libs.zip` |
-| Meta XR 插件資料夾 | `D:\MetaXR` |
-| Android SDK、NDK r27c、JDK 17 的路徑 | agent 會先自己找，再請你確認 |
-| 要不要打包 Content Server | 要 / 不要 |
-| 要不要裝到頭盔、頭盔序號 | `adb devices` 列出的序號 |
 
 **4. 等待並確認結果**
 
-- 建置與打包很久（第一次可能一小時以上），agent 會在背景執行。
+- 建置編輯器很久（第一次可能數十分鐘以上），agent 會在背景執行。
 - agent 執行指令、修改檔案前，會依你的 agent 設定詢問權限，請允許。它只會修改引擎的 `Build.version`（加入 BuildId，改之前會先備份）與範例專案資料夾，不會改系統環境變數。
 - 任何一步檢查沒過，agent 會停下來告訴你原因，不會自行變通。
-- 完成後 agent 會回報 APK 與 `exampleServer.exe` 的位置，以及改過哪些設定與備份位置。
+- 完成後 agent 會請你開啟專案確認，並回報改過哪些設定與備份位置。
+- 之後照範例專案 README 的「1. 安裝」步驟 6 設定 Android 環境，再照第 3 節打包、第 4 節裝到頭盔。
 
 ### 手動安裝
 
