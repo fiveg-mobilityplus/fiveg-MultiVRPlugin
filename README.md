@@ -44,6 +44,8 @@
 
 開發者負責交付頭盔上的 Android 遊戲 APK（Content）與場地電腦上的 Win64 遊戲伺服器（Content Server）。操作頁面、場館後台（Local Server）與頭盔待機程式（Lobby）由系統方提供。
 
+> **開遊戲前，每台頭盔都必須先安裝 Lobby，並且開著 Lobby。** 遊戲是由 Lobby 啟動的，沒開 Lobby，後台就叫不起遊戲。安裝方式見 [Lobby 安裝與使用](docs/guide/lobby.md)。
+
 ## 目錄
 
 | 想找的內容 | 章節 |
@@ -53,4 +55,5 @@
 | 在 UE 專案接線 | [範例專案對照](docs/guide/headset.md#範例專案對照) · [單台頭盔快速開始](docs/guide/headset.md#快速開始) · [Lobby 與多人遊戲](docs/guide/multiplayer.md#multiplayer) · [Content Server 的 GameMode](docs/guide/multiplayer.md#content-server-的-gamemode) |
 | 打包與場測 | [Android APK 與 Win64 Server 打包](docs/guide/delivery.md#android-打包注意事項) · [場地驗收](docs/guide/delivery.md#場地驗收) · [Log](docs/guide/troubleshooting.md#log-說明) · [疑難排解](docs/guide/troubleshooting.md#疑難排解) |
 | 查功能與參數 | [API](docs/guide/api.md#api-參考) · [事件](docs/guide/events.md#events) · [通訊協定](docs/guide/protocol.md#通訊協定) · [SLAM 定位](docs/guide/slam.md#slam-定位流程) · [效能設定](docs/guide/xr-performance.md#效能設定) · [Meta XR](docs/guide/xr-performance.md#meta-xr-功能) · [Galaxy 素材庫](docs/guide/galaxy.md#galaxy-素材庫) |
+| Lobby（頭盔待機程式） | [下載與安裝](docs/guide/lobby.md#安裝) · [更換背景圖](docs/guide/lobby.md#更換背景圖) · [疑難排解](docs/guide/lobby.md#疑難排解) |
 | 範例專案與 AI agent 安裝 | [下載範例專案](docs/guide/example.md#範例專案) · [請 AI agent 代為安裝](docs/guide/example.md#請-ai-agent-代為安裝) · [手動安裝](docs/guide/example.md#手動安裝) |
