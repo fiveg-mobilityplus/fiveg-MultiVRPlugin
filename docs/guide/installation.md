@@ -26,7 +26,7 @@
 
 [![插件安裝流程。依序設定 BuildId、複製插件、核對相依檔、設定 Target、啟用插件、建置與驗證。](../images/multivr/installation-flow.svg)](../images/multivr/installation-flow.svg)
 
-圖中的編號對應下方七個操作步驟。
+圖中的編號對應下方七個操作步驟。插件若是從[範例專案](example.md) zip 複製的，裡面已包含 Android 相依檔。
 
 BuildId 寫在 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md)。上頭盔測試前，另備妥可連線的後台 IP、連接埠、測試房間代號、場地地圖代號，以及與地圖相符的牆面 marker。
 
@@ -48,7 +48,7 @@ BuildId 寫在 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md)。
    把 repo 裡的 `Plugins/MultiVR` 與 `Plugins/MetaXR` 兩個資料夾，整個複製到 `<專案>\Plugins\MultiVR` 與 `<專案>\Plugins\MetaXR`。已有舊版時，先整個刪除再放入，不要混用新舊檔案。
 
 3. **補上 markerless 相依檔**
-   RTAB-Map / PCL / Boost 的標頭與函式庫（含 `libomp.so`）太大（約 3.2 GB），**repo 沒有附，一定要另外下載**。沒補上的話 Android 打包會失敗。
+   RTAB-Map / PCL / Boost 的標頭與函式庫（含 `libomp.so`）太大（約 3.2 GB），**repo 沒有附，從 repo 取得插件時一定要另外下載**。沒補上的話 Android 打包會失敗。
 
    1. 下載 Include 包：https://drive.google.com/file/d/1QTqyZEEMALUr-rLC0KLCdpFL1AuSgw1J/view?usp=sharing
       解壓到 `<專案>\Plugins\MultiVR\Include\Android\include`
@@ -56,6 +56,7 @@ BuildId 寫在 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md)。
       解壓到 `<專案>\Plugins\MultiVR\Library\Android\libs` 並覆蓋
 
    完成後應該有 `Include\Android\include\rtabmap`、`pcl`、`boost` 三個資料夾，以及 `Library\Android\libs\arm64-v8a\librtabmap_core.a`。
+   （若插件是從[範例專案](example.md) zip 複製的，裡面已經包含，這步可略過。）
 
 4. **修改 Target**
    在專案的 Game Target（`<專案>.Target.cs`）與 Server Target（`<專案>Server.Target.cs`）建構式內都加上：
