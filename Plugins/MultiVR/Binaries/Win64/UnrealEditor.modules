@@ -1,0 +1,9 @@
+{
+    "Modules":  {
+                    "MultiVREditor":  "UnrealEditor-MultiVREditor.dll",
+                    "MultiVRMetaModule":  "UnrealEditor-MultiVRMetaModule.dll",
+                    "MultiVR":  "UnrealEditor-MultiVR.dll",
+                    "ThirdParty":  "UnrealEditor-ThirdParty.dll"
+                },
+    "BuildId":  "multivr-120581da-8ea8-4a88-89b3-55684445a9e2"
+}

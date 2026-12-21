@@ -1,0 +1,115 @@
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+  <androidManifestUpdates>
+    <addPermission android:name="android.permission.CAMERA"/>
+    <addPermission android:name="horizonos.permission.HEADSET_CAMERA"/>
+    <addPermission android:name="android.permission.RECORD_AUDIO" />
+    <addPermission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+
+
+      <uses-feature android:name="android.hardware.camera2.full"
+
+        android:required="true"
+        />
+
+  </androidManifestUpdates>
+
+
+  <resourceCopies>
+    <copyFile src="$S(PluginDir)/../../../Library/Android/libs/arm64-v8a/libomp.so"
+              dst="$S(BuildDir)/libs/arm64-v8a/libomp.so" />
+  </resourceCopies>
+
+
+<prebuildCopies> 
+    <copyFile src="$S(PluginDir)/../Java/com/multivr/CameraBridge.java"
+              dst="$S(BuildDir)/src/com/multivr/CameraBridge.java" />
+
+
+    <copyFile src="$S(PluginDir)/../Java/com/multivr/CameraViewModelSingle.java"
+              dst="$S(BuildDir)/src/com/multivr/CameraViewModelSingle.java" />
+              
+
+    <copyFile src="$S(PluginDir)/../Java/com/multivr/CameraViewModelDouble.java"
+              dst="$S(BuildDir)/src/com/multivr/CameraViewModelDouble.java" />  
+              
+
+    <copyFile src="$S(PluginDir)/../Java/com/multivr/StereoFrameQueue.java"
+              dst="$S(BuildDir)/src/com/multivr/StereoFrameQueue.java" />
+</prebuildCopies>
+
+
+
+
+<resourceCopies>
+
+ <copyFile src="$S(PluginDir)/../Java/libs/google-webrtc-1.0.32006.aar" dst="$S(BuildDir)/libs/google-webrtc-1.0.32006.aar"/>
+
+</resourceCopies>
+
+
+<buildGradleAdditions>
+    <insert>
+      android {
+        repositories{
+          flatDir{
+            dirs'src/main/libs'
+          }
+        }
+      }
+      dependencies {
+        implementation name:'google-webrtc-1.0.32006',ext:'aar'
+      }
+    </insert>
+    </buildGradleAdditions>
+
+  <gameActivityImportAdditions>
+      <insert>
+
+
+        import com.multivr.CameraBridge;
+        import com.multivr.CameraViewModelSingle;
+        import com.multivr.CameraViewModelDouble;
+
+        import com.google.vr.sdk.samples.permission.PermissionHelper;
+   
+
+
+
+      </insert>
+  </gameActivityImportAdditions>
+
+<gameActivityReadMetadata>
+ <meta-data android:name="com.oculus.vr.focus.aware" android:value="false" />
+</gameActivityReadMetadata>
+
+	<gameActivityClassAdditions>
+		<insert>
+
+
+      public void SetupCamera()
+      {
+        CameraViewModelSingle VMS = CameraViewModelSingle.getInstance();
+        CameraViewModelDouble VMB = CameraViewModelDouble.getInstance();
+
+        VMS.InitViewModel(getApplicationContext());
+        VMB.InitViewModel(getApplicationContext());
+
+        CameraBridge.init(VMS , VMB);
+      }
+
+
+
+
+
+
+		</insert>
+	</gameActivityClassAdditions>
+
+
+  <gameActivityOnDestroyAdditions> 
+  
+  <!-- <insert>
+    CameraBridge.OnGameActivityDestory(); // 確保 App 關掉時會清理
+  </insert> -->
+  </gameActivityOnDestroyAdditions>
+</root>

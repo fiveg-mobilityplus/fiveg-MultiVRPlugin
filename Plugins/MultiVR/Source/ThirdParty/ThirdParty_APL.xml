@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+  
+  <init>
+    <log text="[ThirdParty] APL Init: Loading ThirdParty Libraries"/>
+  </init>
+
+  <soLoadLibrary>
+    <loadLibrary name="omp" failmsg="Failed to load libomp.so" />
+  </soLoadLibrary>
+
+</root>

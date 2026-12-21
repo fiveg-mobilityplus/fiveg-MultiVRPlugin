@@ -1,0 +1,79 @@
+# ============================================================
+# 客戶交付版(UE 5.8.4):無原始碼的 MultiVR 預編譯外掛
+#
+# 內容 = E:\UNREAL\UnrealMultiVR_58\Build\MultiVR_584\MultiVR(匯出腳本的產出)
+# Binaries/ 和 Intermediate/ 一定要進版控:
+# 編好的 DLL、.o/.obj、.precompiled、UHT 標頭都在裡面,少了外掛就不能用。
+# ============================================================
+.vs/
+*.VC.db
+Saved/
+DerivedDataCache/
+
+# ============================================================
+# markerless 依賴:比照其他分支,從 Google Drive 下載解壓,不進版控
+#
+# ⚠ 交付包裡的 .o 是在 markerless 函式庫存在時編的(WITH_MARKERLESS=1),
+#   要拿這個分支的內容組出完整交付包,得先把 Drive 那包解壓回來,否則客戶端連結會缺符號。
+# ============================================================
+Plugins/MultiVR/Include/Android/include/boost/
+Plugins/MultiVR/Include/Android/include/pcl/
+Plugins/MultiVR/Include/Android/include/rtabmap/
+
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_atomic.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_chrono.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_container.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_context.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_date_time.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_filesystem.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_graph.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_iostreams.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_program_options.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_random.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_serialization.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_system.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_thread.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libboost_wserialization.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libbz2.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libcpufeatures-webp.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libflann_cpp_s.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libflann_s.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libjpeg.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/liblz4.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/liblzma.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libomp.so
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libopencv_photo.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_common.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_features.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_filters.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_io.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_io_ply.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_kdtree.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_keypoints.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_ml.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_octree.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_recognition.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_registration.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_sample_consensus.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_search.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_segmentation.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_stereo.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_surface.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpcl_tracking.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpng.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libpng16.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libqhullcpp.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libqhullstatic.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libqhullstatic_r.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libquirc.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/librtabmap_core.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/librtabmap_utilite.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libsharpyuv.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libtiff.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libturbojpeg.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libwebp.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libwebpdecoder.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libwebpdemux.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libwebpmux.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libz.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libzstd.a
