@@ -446,12 +446,24 @@ public class CameraViewModelDouble {
 
     private static boolean debugImagesSaved = false;
 
+    // SLAM 節流(C++ MultiVRGIS::ApplyPerfSettings 透過 JNI 設定)。
+    // 相機每眼約 55fps、每張複製約 5.5ms,但 SLAM 每秒只吃得下約 10 對 → 大部分複製白做。
+    // 在複製「之前」就丟:0 = 不節流(原本行為),>0 = 每眼最少間隔,<0 = 全丟(暫停)。
+    private static volatile long slamFrameIntervalNs = 0;
+    private final long[] lastKeptTs = new long[2];
+    public static void setSlamFrameInterval(double seconds) {
+        slamFrameIntervalNs = seconds < 0 ? -1 : (long) (seconds * 1e9);
+    }
+
     // Copy before closing Image; only the worker enters native SLAM.
     private void processImage(Image image, int eye) {
         long arrival = System.nanoTime();
         if (inputWindowStart == 0) inputWindowStart = arrival;
         inputFrames[eye]++;
         try {
+            long iv = slamFrameIntervalNs;
+            if (iv < 0 || (iv > 0 && image.getTimestamp() - lastKeptTs[eye] < iv)) return;   // finally 會 close
+            lastKeptTs[eye] = image.getTimestamp();
             Image.Plane y = image.getPlanes()[0];
             slamFrames.offer(y.getBuffer(), y.getRowStride(), y.getPixelStride(),
                 image.getWidth(), image.getHeight(), eye, image.getTimestamp(), arrival);

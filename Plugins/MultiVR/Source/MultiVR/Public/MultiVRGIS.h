@@ -615,6 +615,26 @@ public:
 
 	void SetIsDetectCD(bool _IsDetectCD);
 
+	// ===== 效能控制:藍圖只有一個 Set、一個 Get 節點。預設值 = 原本行為,隨時可呼叫 =====
+	// 實測(Quest 3S):只有 SlamInterval 明顯影響 CPU(0 → 0.5 秒,約 89% → 62%);其餘影響很小。
+
+	/** 一次設定全部效能參數(log 印一行 [PERFCTRL] 完整設定)。全部用預設值 = 原本行為。
+	 *  bSlamPaused:暫停 SLAM,相機影像直接丟(只靠 Quest 自己追蹤,會漂移)。預設 false。
+	 *  SlamInterval:兩次 SLAM 之間最少幾秒。0 = 不限(約每秒 10 次)。越大越省 CPU 但位置校正越慢,建議 0.3–0.5。
+	 *  PluginLogLevel:0 = 全關、1 = 重要(建議正式上線)、2 = 全部含效能診斷(預設)。
+	 *  UploadHz:頭盔位置每秒最多上傳幾次。0 = 不限(原本就是 20 次/秒,>= 20 沒有效果)。調低:別人看到你的動作較跳。
+	 *  RemoteHz:其他玩家位置每秒最多處理幾次。0 = 全部處理(伺服器約 66 次/秒)。調低:其他玩家動作較不平滑。 */
+	UFUNCTION(BlueprintCallable, Category = "MultiVR|Performance")
+	void ApplyPerfSettings(bool bSlamPaused = false, float SlamInterval = 0.f,
+		int32 PluginLogLevel = 2, float UploadHz = 0.f, float RemoteHz = 0.f);
+
+	/** 讀目前全部效能參數(同 ApplyPerfSettings)與網路狀態:
+	 *  Rtt/Server(ms,最近 10 秒):往返 = 送出位置 → 伺服器 → 收到回傳;伺服器停留 = 位置在伺服器裡等批次加處理。還沒有資料時為 0。
+	 *  SentPerSec / ProcessedPerSec:最近 1 秒實際上傳與處理的位置筆數(驗證限速用)。 */
+	UFUNCTION(BlueprintPure, Category = "MultiVR|Performance")
+	void GetPerfSettings(bool& bSlamPaused, float& SlamInterval, int32& PluginLogLevel, float& UploadHz, float& RemoteHz,
+		float& RttAvg, float& RttP95, float& ServerAvg, float& ServerP95, float& SentPerSec, float& ProcessedPerSec) const;
+
 
 	void SetMultiVRCompLerpPos(FVector pos) { MultiVRCompLerpPos = pos; }
 
