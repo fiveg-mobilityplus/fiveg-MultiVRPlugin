@@ -6,13 +6,45 @@
 
 | 項目 | 需求 |
 |------|------|
-| Unreal Engine | **原始碼版** UE 5.8.4：從 Epic 的 GitHub 取得 `5.8.4-release` 原始碼並自行編譯。不支援 Epic Games Launcher 安裝的版本 |
+| Unreal Engine | **原始碼版** UE 5.8.4：從 Epic 的 GitHub 取得 `5.8.4-release` 原始碼並自行編譯（見[取得 UE 5.8.4 原始碼版引擎](#取得-ue-584-原始碼版引擎)）。不支援 Epic Games Launcher 安裝的版本 |
 | 引擎 BuildId | 引擎的 `Engine\Build\Build.version` 必須加上 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md) 指定的 BuildId（見[安裝步驟](#安裝步驟)） |
 | 專案 | **C++ 專案**（純藍圖專案先在編輯器 `Tools → New C++ Class` 隨便加一個 class 就會變成 C++ 專案）；打包 content server 需要 Server Target（`<專案>Server.Target.cs`，見安裝步驟 4） |
 | 目標平台 | Android（arm64-v8a）為主，Win64 可在編輯器內開發；content server 只支援 Win64 |
 | HMD | Meta Quest 3 / 3S / Quest Pro；HTC 裝置走 LBS 模式（`IsHTCLBS`） |
 | 相依插件 | **Meta XR 插件（`OculusXR` 1.207.0）必須放在專案的 `Plugins` 並啟用**，repo 已附在 `Plugins/MetaXR`，不需要另外向 Meta 下載；`AndroidPermission` 由 MultiVR 自動啟用 |
 | Android | SDK、**NDK r27c**、JDK 17 |
+
+---
+
+## 取得 UE 5.8.4 原始碼版引擎
+
+Epic Games Launcher 安裝的 UE 不能用，必須自己下載原始碼並編譯一次。每台電腦只要做一次；已經有編譯好的原始碼版 5.8.4，可以跳過這節。
+
+1. **連結 Epic 與 GitHub 帳號**
+   照 [Unreal Engine on GitHub](https://www.unrealengine.com/ue-on-github) 的說明，在 Epic 帳號的「應用程式與帳號」連結自己的 GitHub 帳號。之後 GitHub 會寄來加入 EpicGames 組織的邀請信，**一定要按接受**，否則開啟 https://github.com/EpicGames/UnrealEngine 會顯示 404，無法下載原始碼。
+
+2. **安裝 Visual Studio**
+   使用 VS 2026 或 VS 2022 17.14，並更新到最新版。安裝時勾選工作負載「使用 C++ 的桌面開發」、「使用 C++ 的遊戲開發」、「.NET 桌面開發」，並確認個別元件有 Windows 11 SDK（10.0.22621）。
+
+3. **下載 5.8.4 原始碼**
+   安裝 [Git](https://git-scm.com/) 後，在命令列執行（只下載 5.8.4 這個版本，不含完整歷史）：
+
+   ```
+   git clone --depth 1 -b 5.8.4-release https://github.com/EpicGames/UnrealEngine.git D:\UE_5.8.4
+   ```
+
+   引擎路徑要短，**不能有中文或空白**。編譯完約需數百 GB 空間，建議放在 SSD。
+
+4. **下載相依檔並產生方案檔**
+   在引擎資料夾依序雙擊 `Setup.bat`（會下載數十 GB 的相依檔，需要一段時間）、`GenerateProjectFiles.bat`。
+
+5. **編譯引擎**
+   用 Visual Studio 開啟引擎資料夾的 `UE5.sln`（VS 2026 可能是 `UE5.slnx`），上方的組態選 `Development Editor`、平台選 `Win64`，在方案總管的 `Engine` 資料夾對 `UE5` 按右鍵 →「建置」。第一次編譯依電腦效能需要數小時。
+
+6. **確認完成**
+   `<引擎>\Engine\Binaries\Win64\UnrealEditor.exe` 存在就代表編譯成功，接著照下方[安裝步驟](#安裝步驟)設定 BuildId。
+
+更詳細的說明見 Epic 官方文件 [Building Unreal Engine from Source](https://dev.epicgames.com/documentation/en-us/unreal-engine/building-unreal-engine-from-source)。
 
 ---
 

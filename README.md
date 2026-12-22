@@ -44,7 +44,7 @@
 
 開發者負責交付頭盔上的 Android 遊戲 APK（Content）與場地電腦上的 Win64 遊戲伺服器（Content Server）。操作頁面、場館後台（Local Server）與頭盔待機程式（Lobby）由系統方提供。
 
-> **引擎必須是自行編譯的原始碼版 UE 5.8.4（source build）。** Epic Games Launcher 安裝的 UE、或其他版本的引擎都無法載入本插件：插件是預先編譯好的，只能在 BuildId 相同的 5.8.4 原始碼版引擎上使用。環境需求與設定方式見 [環境與安裝](docs/guide/installation.md#環境需求)。
+> **引擎必須是自行編譯的原始碼版 UE 5.8.4（source build）。** Epic Games Launcher 安裝的 UE、或其他版本的引擎都無法載入本插件：插件是預先編譯好的，只能在 BuildId 相同的 5.8.4 原始碼版引擎上使用。沒有裝過原始碼版的話，先照 [取得 UE 5.8.4 原始碼版引擎](docs/guide/installation.md#取得-ue-584-原始碼版引擎) 下載並編譯。
 
 > **開遊戲前，每台頭盔都必須先安裝 Lobby，並且開著 Lobby。** 遊戲是由 Lobby 啟動的，沒開 Lobby，後台就叫不起遊戲。安裝方式見 [Lobby 安裝與使用](docs/guide/lobby.md)。
 
