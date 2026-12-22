@@ -8,13 +8,14 @@
 | --- | --- |
 | 引擎版本 | 5.8.4（原始碼版） |
 | BuildId | `multivr-120581da-8ea8-4a88-89b3-55684445a9e2` |
-| 外掛資料夾 | 本檔所在的 `MultiVR` 資料夾 |
+| 外掛資料夾 | 本檔所在的 `MultiVR` 資料夾，以及與它並列的 `MetaXR` 資料夾（Meta XR 1.207.0，插件名稱 `OculusXR`） |
 
 ## 先向使用者確認
 
 1. `ENGINE_ROOT`：原始碼版 UE 5.8.4 的根目錄（底下有 `Engine\Build\Build.version`）。
 2. `PROJECT`：目標專案的 `.uproject` 完整路徑。
 3. 是否需要打包 content server（決定要不要改 Server Target）。
+4. 是否需要打包 Android APK（決定要不要補 markerless 相依檔，見步驟 3）。
 
 ## 步驟
 
@@ -36,14 +37,18 @@
 
 - 目標：`<PROJECT 所在資料夾>\Plugins\MultiVR`。
 - 已存在：整個資料夾改名備份（例如 `MultiVR.bak_<日期>`，放到 `Plugins` 以外的地方，避免被當成第二份外掛載入），再複製新的。不要覆蓋合併。
+- 用同樣方式把並列的 `MetaXR` 複製到 `Plugins\MetaXR`。專案已有其他版本的 Meta XR 時，先問使用者再替換。
+- 要打包 Android 時，確認 `Plugins\MultiVR\Include\Android\include` 底下有 `rtabmap`、`pcl`、`boost` 三個資料夾，且 `Plugins\MultiVR\Library\Android\libs\arm64-v8a\librtabmap_core.a` 存在。缺少時停下，請使用者照 repo 的 `docs/guide/installation.md`「安裝步驟」3 下載並解壓（約 3.2 GB），不要用其他來源的函式庫代替。
 - 檢查：以下檔案都存在
+  - `Plugins\MetaXR\OculusXR.uplugin`
   - `Plugins\MultiVR\MultiVR.uplugin`
   - `Plugins\MultiVR\Binaries\Win64\UnrealEditor.modules`（內容的 BuildId 是 `multivr-120581da-8ea8-4a88-89b3-55684445a9e2`）
   - `Plugins\MultiVR\Intermediate\Build\Win64\x64\UnrealServer\Development\MultiVR\Module.MultiVR.cpp.obj`
   - `Plugins\MultiVR\Intermediate\Build\Android\a\UnrealGame\Shipping\MultiVR\Module.MultiVR.cpp.o`
 
-### 4. 修改 Target
+### 4. 啟用插件並修改 Target
 
+- 用 JSON 方式讀寫 `PROJECT`，在 `Plugins` 陣列加入 `{ "Name": "MultiVR", "Enabled": true }` 與 `{ "Name": "OculusXR", "Enabled": true }`。已有同名項目時只把 `Enabled` 改成 `true`，其他內容保持不變。沒啟用 `OculusXR` 會建置失敗。
 - 在 `<專案>\Source\<專案>.Target.cs` 的建構式內加入 `BuildEnvironment = TargetBuildEnvironment.Shared;`（已有就跳過）。
 - 需要 content server 時，`<專案>\Source\<專案>Server.Target.cs` 也加同一行。沒有這個檔案就告訴使用者：要打包 content server 必須先建立 Server Target。
 - 不要改 Target 的其他設定。
@@ -67,7 +72,7 @@
 請使用者開啟專案，確認：
 
 - 沒有出現「模組遺失／由不同引擎版本建置」的對話框。若出現，請使用者按「否」，回報給你，回到步驟 5 的檢查。
-- Edit → Plugins 裡 MultiVR 是啟用狀態。
+- Edit → Plugins 裡 MultiVR 與 Meta XR 都是啟用狀態。
 
 ## 禁止事項
 
@@ -81,5 +86,6 @@
 
 - 已設定的 BuildId、`Build.version` 備份位置。
 - 舊外掛的備份位置（如有）。
-- 修改了哪些 Target 檔。
+- `.uproject` 啟用了哪些插件、修改了哪些 Target 檔。
+- 是否缺少 markerless 相依檔（缺少時無法打包 APK）。
 - 步驟 5 的建置結果，以及步驟 6 是否需要使用者確認。

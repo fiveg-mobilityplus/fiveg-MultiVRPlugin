@@ -52,7 +52,7 @@ Epic Games Launcher 安裝的 UE 不能用，必須自己下載原始碼並編�
 
 > **使用 AI Agent 協助安裝**
 >
-> 插件交付包內附 `Plugins/MultiVR/AGENT_INSTALL.md`。使用 AI Agent 協作的開發者，可將這份文件交給 Agent，並提供目標 UE 專案與引擎的路徑，請 Agent 依該版本的指引協助安裝插件及設定專案。
+> 插件交付包內附 `Plugins/MultiVR/AGENT_INSTALL.md`。使用 AI Agent 協作的開發者，可將這份文件交給 Agent，並提供目標 UE 專案與引擎的路徑，請 Agent 依該版本的指引協助安裝插件及設定專案。安裝完成後要請 Agent 協助接藍圖時，再提供 `Plugins/MultiVR/AGENT_NODES.md`。
 
 ### 安裝流程一覽
 
@@ -82,12 +82,12 @@ BuildId 寫在 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md)。
 3. **補上 markerless 相依檔**
    RTAB-Map / PCL / Boost 的標頭與函式庫（含 `libomp.so`）太大（約 3.2 GB），**repo 沒有附，從 repo 取得插件時一定要另外下載**。沒補上的話 Android 打包會失敗。
 
-   1. 下載 Include 包：https://drive.google.com/file/d/1QTqyZEEMALUr-rLC0KLCdpFL1AuSgw1J/view?usp=sharing
+   1. 下載 Include 包（`include.rar`）：https://drive.google.com/file/d/1QTqyZEEMALUr-rLC0KLCdpFL1AuSgw1J/view?usp=sharing
       解壓到 `<專案>\Plugins\MultiVR\Include\Android\include`
-   2. 下載 Library 包：https://drive.google.com/file/d/1sBz7Is1bqi5pGB7Mha1HX-KHheI1jMv8/view?usp=sharing
+   2. 下載 Library 包（`arm64-v8a.rar`）：https://drive.google.com/file/d/1sBz7Is1bqi5pGB7Mha1HX-KHheI1jMv8/view?usp=sharing
       解壓到 `<專案>\Plugins\MultiVR\Library\Android\libs` 並覆蓋
 
-   完成後應該有 `Include\Android\include\rtabmap`、`pcl`、`boost` 三個資料夾，以及 `Library\Android\libs\arm64-v8a\librtabmap_core.a`。
+   完成後應該有 `Include\Android\include\rtabmap`、`pcl`、`boost` 三個資料夾，以及 `Library\Android\libs\arm64-v8a\librtabmap_core.a`。解壓後若多出一層同名資料夾（例如 `include\include`），把裡面的內容移到上一層。
    （若插件是從[範例專案](example.md) zip 複製的，裡面已經包含，這步可略過。）
 
 4. **修改 Target**
@@ -122,7 +122,7 @@ BuildId 寫在 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md)。
 
    第一行通常只會更新清單檔，約數十秒。完成後 `<引擎>\Engine\Binaries\Win64\UnrealEditor.modules` 的 BuildId 應該等於交付包的值。
 
-7. **開啟專案**，確認沒有出現「模組遺失或由不同引擎版本建置」的對話框。
+7. **開啟專案**，確認沒有出現「模組遺失或由不同引擎版本建置」的對話框，而且在 Pawn 的 **Add** 面板搜尋得到 MultiVR。
 
 ### 不要做的事
 
@@ -140,13 +140,14 @@ Plugins/MultiVR/
 ├─ MultiVR.uplugin
 ├─ README.md                      本版本的安裝說明（含 BuildId）
 ├─ AGENT_INSTALL.md               供 AI Agent 協助安裝插件與設定 UE 專案的指引
+├─ AGENT_NODES.md                 供 AI Agent 協助接藍圖的節點說明
 ├─ Binaries/ , Intermediate/      建置好的插件檔案（不可刪、不可改）
 ├─ Content/                       插件附帶的素材與編輯器工具（Galaxy 素材庫）
 ├─ Include/ , Library/            插件需要的函式庫（RTAB-Map / PCL / Boost 依包內檔案確認，見安裝步驟 3）
 └─ Source/                        給專案引用的標頭檔（不需要修改）
 ```
 
-整個資料夾照原樣放進專案即可，裡面的檔案都不需要手動修改。
+`Plugins/MetaXR/` 是與它並列的 Meta XR 插件，兩個資料夾都要放進專案。照原樣放入即可，裡面的檔案都不需要手動修改。
 
 開發者在 Blueprint 中會用到以下兩個插件入口：
 

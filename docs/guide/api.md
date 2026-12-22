@@ -2,9 +2,9 @@
 
 [← 返回文件首頁](../../README.md#目錄)
 
-### Multi VRGIS
+## Multi VRGIS
 
-#### 連線
+### 連線
 
 | 函式 | 說明 |
 |------|------|
@@ -12,12 +12,14 @@
 | `StartConnectWebSocket(IP, Port, ClientID, RoomID, HeadsetIds)` | 只建立主連線 |
 | `StartConnectMultiWebSocket(IP, ServerPort, ClientID, RoomID, IsGameServer)` | 建立多條連線（後台 / 多頭盔測試用），存於 `WebSockets` 陣列 |
 | `WebSocketSend(Text)` / `CloseWebSocket()` / `CloseAllWebSockets()` / `IsConnected()` | 基本收送與關閉 |
-| `GetRoomID()` / `GetClientID()` / `GetIsHTCLBS()` / `SetIsHTCLBS(bool)` | 狀態查詢與設定 |
+| `GetRoomID()` / `GetClientID()` / `GetIsHTCLBS()` | 狀態查詢 |
 | `GetHeadsetIDBySN(SN)` | 以頭盔序號查詢 HeadsetID |
 
 斷線時會自動重試，重連成功走 `WSOnReConnected`。
 
-#### 資料傳送
+> **下列函式由插件自動呼叫，專案不要手動呼叫**，否則會重複初始化或干擾定位：`ActiveCamera`、`InitSlam_Aruco`、`WSSend_HeadSetData`、`SendEmergencyAlertAck`、`SetBaseOffsetInMeters`、`SetBaseRotationInMeters`。`StartConnectMultiWebSocket`、`WSSend_HeadSetDataToIndex` 與 `CloseAllWebSockets` 只供多頭盔模擬測試使用。
+
+### 資料傳送
 
 | 函式 | 送出 type | 用途 |
 |------|-----------|------|
@@ -25,9 +27,9 @@
 | `WSSend_HeadSetDataToIndex(SocketIndex, HeadsetID, Pos, Rot)` | `transform_update` | 指定第 N 條 WebSocket 送出（多頭盔模擬） |
 | `WSSend_Progress(Percent)` | `game_progress` | 遊戲載入進度（GameServer） |
 | `WSSend_GameStatus(EGameStatus)` | `game_status` | `GAME_IDLE / GAME_PLAYING / GAME_END / GAME_PAUSE` |
-| `SendEmergencyAlertAck(AlertId)` | `emergency_alert_ack` | 收到警報時已自動回覆，必要時可手動再送 |
+| `SendEmergencyAlertAck(AlertId)` | `emergency_alert_ack` | 收到警報時插件已自動回覆，不需要呼叫 |
 
-#### SLAM / 相機
+### SLAM / 相機
 
 | 函式 | 說明 |
 |------|------|
@@ -39,23 +41,23 @@
 | `SetBaseOffsetInMeters()` / `SetBaseRotationInMeters()` | 調整 XR 基準位移與旋轉 |
 | `GetZoneState(Pos)` | 回傳位置相對危險區（牆、柱）的狀態：`Safe` / `Warning` / `Danger` |
 
-#### 效能
+### 效能
 
 | 函式 | 說明 |
 |------|------|
 | `ApplyPerfSettings(bSlamPaused, SlamInterval, PluginLogLevel, UploadHz, RemoteHz)` | 一次設定全部效能參數，見[效能設定](xr-performance.md#效能設定) |
 | `GetPerfSettings(...)` | 讀回目前設定與網路狀態（往返延遲、伺服器停留時間、每秒收送筆數） |
 
-#### WebRTC 串流
+### WebRTC 串流
 
 `ConnectWebRTC()`（送 `stream_request`）、`CloseWebRTC()` / `EndWebRTC()`（送 `stream_end`）、`CallOffer()`、`WebRTC_SendOffer/Answer/IceCandidate(...)`。
 
-#### JSON 工具（皆為 BlueprintCallable）
+### JSON 工具（皆為 BlueprintCallable）
 
 `GetStringValue`、`GetNumberValue`、`GetBoolValue`、`GetJsonStringValue`、`GetJsonStringArrayValue`、`GetStringArrayValue`、`GetNumberArrayValue`、`GetFloatArrayValue`。
 可直接在 Blueprint 解析 `WSOnMessage` 收到的原始字串。
 
-### MultiVR Component
+## MultiVR Component
 
 | 成員 | 說明 |
 |------|------|

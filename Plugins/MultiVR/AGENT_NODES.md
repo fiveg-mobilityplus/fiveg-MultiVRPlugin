@@ -60,6 +60,7 @@ Lobby 啟動遊戲時帶入的命令列範例：
 
 - **OnEmergencyAlert** → 依 `Level` 顯示 UI：`CRITICAL` 全螢幕強制、`WARNING` 覆蓋並暫停、`NOTICE` 角落通知。文字使用 `Instruction`（已含多語系），`Cause` 只用來選圖示或音效。插件已自動回覆 ack。
 - **OnEmergencyClear** → 清除**所有**警報 UI，不用比對 `AlertId`（可能是空字串）。
+
 ## Multi VRGIS 節點
 
 ### 常用

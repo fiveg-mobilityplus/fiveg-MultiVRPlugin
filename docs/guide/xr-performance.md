@@ -38,7 +38,7 @@
 
 `UMultiVRMetaXRMovementFuncLib::IsSupportEyeTracking() / IsSupportFaceTracking()` 可先行檢查裝置支援度。
 
----
+### 切換靠近邊界的自動透視
 
 <img src="../images/multivr/zone-passthrough.png" alt="Set Auto Zone Passthrough 的 Enable 勾選框" width="210">
 

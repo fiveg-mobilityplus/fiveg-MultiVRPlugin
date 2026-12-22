@@ -26,9 +26,20 @@
    每台要開這個專案的電腦都要做。改完後在步驟 4 建置一次引擎的 `UnrealEditor` 目標，讓引擎寫入新的 BuildId（程式碼沒變，只會更新清單檔，約數十秒）。
 
 2. **放入外掛**
-   把整個 `MultiVR` 資料夾複製到 `<專案>\Plugins\MultiVR`。已有舊版時，先整個刪除再放入，不要混用新舊檔案。
+   把整個 `MultiVR` 資料夾複製到 `<專案>\Plugins\MultiVR`，並把 repo 內並列的 `MetaXR` 資料夾複製到 `<專案>\Plugins\MetaXR`。已有舊版時，先整個刪除再放入，不要混用新舊檔案。
 
-3. **修改 Target**
+   從 repo 取得插件時，Android 需要的 RTAB-Map／PCL／Boost 要另外下載，否則打包 APK 會失敗。下載位置見 repo 的 `docs/guide/installation.md`「安裝步驟」3。從範例專案 zip 複製的插件已經包含，不用下載。
+
+3. **啟用插件並修改 Target**
+   在 `.uproject` 的 `Plugins` 啟用 `MultiVR` 與 `OculusXR`，兩個都必須啟用：
+
+   ```json
+   "Plugins": [
+     { "Name": "MultiVR", "Enabled": true },
+     { "Name": "OculusXR", "Enabled": true }
+   ]
+   ```
+
    在專案的 Game Target（`<專案>.Target.cs`）與 Server Target（`<專案>Server.Target.cs`）建構式內都加上：
 
    ```csharp

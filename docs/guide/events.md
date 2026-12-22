@@ -5,7 +5,7 @@
 <a id="events"></a>
 
 
-### 通用
+## 通用
 
 | 事件 | 參數 | 觸發時機 |
 |------|------|----------|
@@ -16,13 +16,13 @@
 | `WSOnMessage` | `Message` | 收到任何原始訊息（除錯 / 自訂協定用） |
 | `WSMessage_CloseGame` | — | 後台要求關閉遊戲 |
 
-### Lobby（頭盔端）
+## Lobby（頭盔端）
 
 | 事件 | 參數 |
 |------|------|
 | `WSMessage_StartGame` | `roomid, execPath, ip, port`：舊流程用（Lobby 也使用本插件時）。目前 Lobby 是獨立 App，Content 改由命令列取得參數，見 [Lobby → Content 流程](multiplayer.md#multiplayer) |
 
-### Content（頭盔端）
+## Content（頭盔端）
 
 | 事件 | 參數 | 說明 |
 |------|------|------|
@@ -44,7 +44,7 @@
 | <img src="../images/multivr/emergency-alert.png" alt="On Emergency Alert 與拆解警報資料" width="170"> | <img src="../images/multivr/emergency-clear.png" alt="On Emergency Clear 的自訂事件" width="180"> |
 | 從 Alert Data 取出 Level 與 Instruction。 | 收到事件時清除警報 UI。 |
 
-#### 緊急警報 UI 建議
+### 緊急警報 UI 建議
 
 | Level | 建議 UI |
 |-------|---------|
@@ -58,7 +58,7 @@
 
 [![緊急警報 UI 的事件接法。發出警報時依 Level 顯示 UI 與 Instruction，解除警報時清除所有警報 UI。](../images/multivr/emergency-ui.svg)](../images/multivr/emergency-ui.svg)
 
-### GameServer（Dedicated Server）
+## GameServer（Dedicated Server）
 
 | 事件 | 說明 |
 |------|------|

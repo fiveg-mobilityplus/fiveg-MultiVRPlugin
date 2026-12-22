@@ -2,7 +2,7 @@
 
 [← 返回文件首頁](../../README.md#目錄)
 
-### 送出（Client → Server）
+## 送出（Client → Server）
 
 | type | 觸發 |
 |------|------|
@@ -18,7 +18,7 @@
 | `stream_request` / `stream_end` | WebRTC 串流開始 / 結束 |
 | `signal_offer` / `signal_ice_candidate` / `headset_msg` | WebRTC 信令 |
 
-### 接收（Server → Client）
+## 接收（Server → Client）
 
 | type | 處理 |
 |------|------|
