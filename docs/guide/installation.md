@@ -6,7 +6,7 @@
 
 | 項目 | 需求 |
 |------|------|
-| Unreal Engine | **原始碼版** UE 5.8.4（不支援 Epic Launcher 版） |
+| Unreal Engine | **原始碼版** UE 5.8.4：從 Epic 的 GitHub 取得 `5.8.4-release` 原始碼並自行編譯。不支援 Epic Games Launcher 安裝的版本 |
 | 引擎 BuildId | 引擎的 `Engine\Build\Build.version` 必須加上 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md) 指定的 BuildId（見[安裝步驟](#安裝步驟)） |
 | 專案 | **C++ 專案**（純藍圖專案先在編輯器 `Tools → New C++ Class` 隨便加一個 class 就會變成 C++ 專案）；打包 content server 需要 Server Target（`<專案>Server.Target.cs`，見安裝步驟 4） |
 | 目標平台 | Android（arm64-v8a）為主，Win64 可在編輯器內開發；content server 只支援 Win64 |
