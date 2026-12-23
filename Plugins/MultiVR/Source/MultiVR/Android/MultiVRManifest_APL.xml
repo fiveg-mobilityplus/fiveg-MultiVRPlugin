@@ -35,6 +35,9 @@
 
     <copyFile src="$S(PluginDir)/../Java/com/multivr/StereoFrameQueue.java"
               dst="$S(BuildDir)/src/com/multivr/StereoFrameQueue.java" />
+
+    <copyFile src="$S(PluginDir)/../Java/com/multivr/Camera2Calib.java"
+              dst="$S(BuildDir)/src/com/multivr/Camera2Calib.java" />
 </prebuildCopies>
 
 

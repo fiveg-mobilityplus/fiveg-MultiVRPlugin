@@ -7,7 +7,7 @@
 //   但打包外掛會把 C4668 當成錯誤。
 #include "HAL/Platform.h"
 
-// markerless(RTAB-Map/PCL/Boost)是選配。使用者沒安裝那包依賴時
+// markerless 依賴是選配。使用者沒安裝那包依賴時
 // ThirdParty.Build.cs 會把 WITH_MARKERLESS 設為 0,整個檔案編譯掉。
 #ifndef WITH_MARKERLESS
 #define WITH_MARKERLESS 0

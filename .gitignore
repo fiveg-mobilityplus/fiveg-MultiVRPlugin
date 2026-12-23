@@ -7,6 +7,8 @@
 # ============================================================
 .vs/
 *.VC.db
+# 內部變更紀錄,不發布
+CHANGELOG.md
 Saved/
 DerivedDataCache/
 
@@ -38,6 +40,13 @@ Plugins/MultiVR/Library/Android/libs/arm64-v8a/libbz2.a
 Plugins/MultiVR/Library/Android/libs/arm64-v8a/libcpufeatures-webp.a
 Plugins/MultiVR/Library/Android/libs/arm64-v8a/libflann_cpp_s.a
 Plugins/MultiVR/Library/Android/libs/arm64-v8a/libflann_s.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libg2o_core.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libg2o_solver_eigen.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libg2o_solver_pcg.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libg2o_stuff.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libg2o_types_sba.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libg2o_types_slam2d.a
+Plugins/MultiVR/Library/Android/libs/arm64-v8a/libg2o_types_slam3d.a
 Plugins/MultiVR/Library/Android/libs/arm64-v8a/libjpeg.a
 Plugins/MultiVR/Library/Android/libs/arm64-v8a/liblz4.a
 Plugins/MultiVR/Library/Android/libs/arm64-v8a/liblzma.a

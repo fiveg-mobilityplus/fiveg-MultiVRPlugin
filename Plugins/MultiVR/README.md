@@ -28,7 +28,7 @@
 2. **放入外掛**
    把整個 `MultiVR` 資料夾複製到 `<專案>\Plugins\MultiVR`，並把 repo 內並列的 `MetaXR` 資料夾複製到 `<專案>\Plugins\MetaXR`。已有舊版時，先整個刪除再放入，不要混用新舊檔案。
 
-   從 repo 取得插件時，Android 需要的 RTAB-Map／PCL／Boost 要另外下載，否則打包 APK 會失敗。下載位置見 repo 的 `docs/guide/installation.md`「安裝步驟」3。從範例專案 zip 複製的插件已經包含，不用下載。
+   從 repo 取得插件時，Android 需要的 markerless 相依檔要另外下載，否則打包 APK 會失敗。下載位置見 repo 的 `docs/guide/installation.md`「安裝步驟」3。從範例專案 zip 複製的插件已經包含，不用下載。
 
 3. **啟用插件並修改 Target**
    在 `.uproject` 的 `Plugins` 啟用 `MultiVR` 與 `OculusXR`，兩個都必須啟用：

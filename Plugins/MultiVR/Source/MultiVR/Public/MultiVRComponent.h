@@ -153,6 +153,7 @@ public:
 
 	float InterpSpeed = 0.5;
 	float DetectTimeSum = 0;
+	float SurveyLogTimeSum = 0;   // [SURVEY-POS] 每秒一筆的計時
 	float DetectCD = 0.5;
 
 	FVector SlamPos = FVector::ZeroVector;

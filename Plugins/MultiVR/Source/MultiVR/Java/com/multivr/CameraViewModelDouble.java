@@ -114,6 +114,49 @@ public class CameraViewModelDouble {
 
     private Context ApplicationContext;
 
+    // markerless:開相機尺寸要跟 Camera2 標定、地圖一致(640×480,同 Unity)。0 = 沿用 1280×1280(ArUco 標定尺寸)
+    private static volatile int slamWidth = 0, slamHeight = 0;
+
+    /**
+     * 用這台頭盔自己的 Camera2 參數寫雙目標定(mapper_S 格式)到 path,成功時開相機尺寸改成 w×h。
+     * C++ InitSlam_Markless 在開相機之前呼叫(那時 InitViewModel 還沒跑,所以 Context 由 C++ 傳 GameActivity)。
+     * 缺參數或出錯回 false,C++ 端改用 metamap-cam.yml。
+     */
+    public static boolean writeCamera2Calib(Context ctx, String path, int w, int h) {
+        try {
+            CameraManager cm = (CameraManager) ctx.getSystemService(Context.CAMERA_SERVICE);
+            String leftId = null, rightId = null;
+            for (String id : cm.getCameraIdList()) {
+                Integer pos = cm.getCameraCharacteristics(id).get(KEY_POSITION);
+                if (pos != null && pos == 0) leftId = id;
+                if (pos != null && pos == 1) rightId = id;
+            }
+            if (leftId == null || rightId == null) { leftId = "50"; rightId = "51"; }   // 同 openCamera 的退路
+            CameraCharacteristics l = cm.getCameraCharacteristics(leftId);
+            CameraCharacteristics r = cm.getCameraCharacteristics(rightId);
+            float[] il = l.get(CameraCharacteristics.LENS_INTRINSIC_CALIBRATION), ir = r.get(CameraCharacteristics.LENS_INTRINSIC_CALIBRATION);
+            float[] ql = l.get(CameraCharacteristics.LENS_POSE_ROTATION), qr = r.get(CameraCharacteristics.LENS_POSE_ROTATION);
+            float[] tl = l.get(CameraCharacteristics.LENS_POSE_TRANSLATION), tr = r.get(CameraCharacteristics.LENS_POSE_TRANSLATION);
+            android.graphics.Rect al = l.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE);
+            android.graphics.Rect ar = r.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE);
+            if (il == null || ir == null || ql == null || qr == null || tl == null || tr == null || al == null || ar == null
+                    || il.length < 4 || ir.length < 4) {
+                CameraBridge.PrintLog("[Camera2Calib] 缺少標定參數(intrinsic/pose/activeArray),改用 metamap-cam.yml");
+                return false;
+            }
+            String yml = Camera2Calib.yaml(w, h, il, ql, tl, al.width(), al.height(), ir, qr, tr, ar.width(), ar.height());
+            try (java.io.FileOutputStream fo = new java.io.FileOutputStream(path)) { fo.write(yml.getBytes("UTF-8")); }
+            slamWidth = w;
+            slamHeight = h;
+            CameraBridge.PrintLog("[Camera2Calib] " + leftId + "/" + rightId + " fx=" + il[0] + " active="
+                + al.width() + "x" + al.height() + " -> " + w + "x" + h + " " + path);
+            return true;
+        } catch (Throwable t) {
+            CameraBridge.PrintLog("[Camera2Calib] 失敗,改用 metamap-cam.yml: " + t);
+            return false;
+        }
+    }
+
 
     private final java.util.concurrent.Executor cameraSessionExecutor = Executors.newCachedThreadPool();
 
@@ -298,6 +341,15 @@ public class CameraViewModelDouble {
             }
 
             if (!common.isEmpty()) {
+                if (slamWidth > 0) {
+                    for (Size s : common) {
+                        if (s.getWidth() == slamWidth && s.getHeight() == slamHeight) {
+                            CameraBridge.PrintLog("markerless: Camera2 calibration size " + s);
+                            return s;
+                        }
+                    }
+                    CameraBridge.PrintLog("markerless: " + slamWidth + "x" + slamHeight + " not supported by both cameras, falling back");
+                }
                 // Force 1280x1280 to match calibration YAML (meta_camera_*.yml 是在 1280 校正)
                 for (Size s : common) {
                     if (s.getWidth() == 1280 && s.getHeight() == 1280) {

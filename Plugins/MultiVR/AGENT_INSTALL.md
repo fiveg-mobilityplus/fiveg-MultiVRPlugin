@@ -38,7 +38,7 @@
 - 目標：`<PROJECT 所在資料夾>\Plugins\MultiVR`。
 - 已存在：整個資料夾改名備份（例如 `MultiVR.bak_<日期>`，放到 `Plugins` 以外的地方，避免被當成第二份外掛載入），再複製新的。不要覆蓋合併。
 - 用同樣方式把並列的 `MetaXR` 複製到 `Plugins\MetaXR`。專案已有其他版本的 Meta XR 時，先問使用者再替換。
-- 要打包 Android 時，確認 `Plugins\MultiVR\Include\Android\include` 底下有 `rtabmap`、`pcl`、`boost` 三個資料夾，且 `Plugins\MultiVR\Library\Android\libs\arm64-v8a\librtabmap_core.a` 存在。缺少時停下，請使用者照 repo 的 `docs/guide/installation.md`「安裝步驟」3 下載並解壓（約 3.2 GB），不要用其他來源的函式庫代替。
+- 要打包 Android 時，確認 `Plugins\MultiVR\Include\Android\include` 底下有 `pcl`、`boost` 兩個資料夾，且 `Plugins\MultiVR\Library\Android\libs\arm64-v8a\libpcl_common.a` 存在。缺少時停下，請使用者照 repo 的 `docs/guide/installation.md`「安裝步驟」3 下載並解壓（約 3.2 GB），不要用其他來源的函式庫代替。
 - 檢查：以下檔案都存在
   - `Plugins\MetaXR\OculusXR.uplugin`
   - `Plugins\MultiVR\MultiVR.uplugin`

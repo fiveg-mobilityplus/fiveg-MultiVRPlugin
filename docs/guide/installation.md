@@ -69,7 +69,6 @@ BuildId 寫在 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md)。
    {
      "MajorVersion": 5,
      ...（原本的欄位不動）...
-     "BranchName": "++UE5+Release-5.x",
      "BuildId": "<Plugins/MultiVR/README.md 內的 BuildId>"
    }
    ```
@@ -80,14 +79,14 @@ BuildId 寫在 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md)。
    把 repo 裡的 `Plugins/MultiVR` 與 `Plugins/MetaXR` 兩個資料夾，整個複製到 `<專案>\Plugins\MultiVR` 與 `<專案>\Plugins\MetaXR`。已有舊版時，先整個刪除再放入，不要混用新舊檔案。
 
 3. **補上 markerless 相依檔**
-   RTAB-Map / PCL / Boost 的標頭與函式庫（含 `libomp.so`）太大（約 3.2 GB），**repo 沒有附，從 repo 取得插件時一定要另外下載**。沒補上的話 Android 打包會失敗。
+   markerless 定位需要的標頭與函式庫（含 `libomp.so`）太大（約 3.2 GB），**repo 沒有附，從 repo 取得插件時一定要另外下載**。沒補上的話 Android 打包會失敗。
 
    1. 下載 Include 包（`include.rar`）：https://drive.google.com/file/d/1QTqyZEEMALUr-rLC0KLCdpFL1AuSgw1J/view?usp=sharing
       解壓到 `<專案>\Plugins\MultiVR\Include\Android\include`
    2. 下載 Library 包（`arm64-v8a.rar`）：https://drive.google.com/file/d/1sBz7Is1bqi5pGB7Mha1HX-KHheI1jMv8/view?usp=sharing
       解壓到 `<專案>\Plugins\MultiVR\Library\Android\libs` 並覆蓋
 
-   完成後應該有 `Include\Android\include\rtabmap`、`pcl`、`boost` 三個資料夾，以及 `Library\Android\libs\arm64-v8a\librtabmap_core.a`。解壓後若多出一層同名資料夾（例如 `include\include`），把裡面的內容移到上一層。
+   完成後應該有 `Include\Android\include\pcl`、`boost` 兩個資料夾，以及 `Library\Android\libs\arm64-v8a\libpcl_common.a`。解壓後若多出一層同名資料夾（例如 `include\include`），把裡面的內容移到上一層。
    （若插件是從[範例專案](example.md) zip 複製的，裡面已經包含，這步可略過。）
 
 4. **修改 Target**
@@ -129,7 +128,7 @@ BuildId 寫在 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md)。
 - **不要刪除 `Plugins\MultiVR\Intermediate` 和 `Plugins\MultiVR\Binaries`**：插件打包要用到裡面的檔案，刪了就無法打包。清理專案時只刪專案自己的 `Intermediate`、`Binaries`。
 - 不要對 MultiVR 執行 Rebuild，也不要在出現「是否重新編譯 MultiVR」時按「是」：插件是建置好的，重新編譯一定失敗。出現這個對話框代表 BuildId 沒設對，回頭檢查步驟 1 和步驟 6。
 - 不要手動修改 `Plugins\MultiVR\Binaries\Win64\UnrealEditor.modules`。
-- 不要用其他來源的 OpenCV / RTAB-Map / PCL / Boost 替換 `Include` / `Library`：只用 repo 內附的檔案與上面兩個下載包，版本不符會連結錯誤或閃退。
+- 不要用其他來源的函式庫（例如自己下載的 OpenCV、PCL、Boost）替換 `Include` / `Library`：只用 repo 內附的檔案與上面兩個下載包，版本不符會連結錯誤或閃退。
 
 ---
 
@@ -142,8 +141,10 @@ Plugins/MultiVR/
 ├─ AGENT_INSTALL.md               供 AI Agent 協助安裝插件與設定 UE 專案的指引
 ├─ AGENT_NODES.md                 供 AI Agent 協助接藍圖的節點說明
 ├─ Binaries/ , Intermediate/      建置好的插件檔案（不可刪、不可改）
+├─ Config/                        打包設定（FilterPlugin.ini）
 ├─ Content/                       插件附帶的素材與編輯器工具（Galaxy 素材庫）
-├─ Include/ , Library/            插件需要的函式庫（RTAB-Map / PCL / Boost 依包內檔案確認，見安裝步驟 3）
+├─ Include/ , Library/            插件需要的函式庫（markerless 相依檔見安裝步驟 3）
+├─ Resources/                     插件圖示
 └─ Source/                        給專案引用的標頭檔（不需要修改）
 ```
 

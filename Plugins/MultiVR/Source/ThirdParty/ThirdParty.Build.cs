@@ -97,12 +97,11 @@ public class ThirdParty : ModuleRules
             //   一般專案 build 沒開 -Werror 所以只是警告,打包才會爆。
             //   改成系統標頭路徑後,編譯器不會對這些標頭「內部」發警告,自己的程式碼照樣受檢查。
             string rootIncludePath = Path.Combine(ModuleDirectory , "../../Include/Android/include");
-            // ===== markerless(RTAB-Map / PCL / Boost)是「選配」=====
+            // ===== markerless 依賴是「選配」=====
             // 那一整包標頭 + 函式庫約 3.2 GB(libpcl_features.a 一個就 985 MB),
-            // 不隨外掛交付。使用者要用 markerless 才另外把檔案解壓到:
-            //     Plugins/MultiVR/Include/Android/include/{rtabmap,pcl,boost}
-            //     Plugins/MultiVR/Library/Android/libs/arm64-v8a/{librtabmap_*,libpcl_*,libboost_*,...}
-            // 這裡用 librtabmap_core.a 在不在當判斷,有才加那些 include/lib 並開 WITH_MARKERLESS=1。
+            // 不隨外掛交付。使用者要用 markerless 才另外把 markerless 依賴包解壓到
+            //     Plugins/MultiVR/Include/Android/include 與 Plugins/MultiVR/Library/Android/libs/arm64-v8a。
+            // 這裡用依賴包的核心函式庫在不在當判斷,有才加那些 include/lib 並開 WITH_MARKERLESS=1。
             // 沒有的話整個 markerless 路徑會被編譯掉,只剩 ArUco 定位,build 照樣過。
             bool bHasMarkerless = File.Exists(Path.Combine(androidArm64LibPath, "librtabmap_core.a"));
             PublicDefinitions.Add("WITH_MARKERLESS=" + (bHasMarkerless ? "1" : "0"));
@@ -133,7 +132,7 @@ public class ThirdParty : ModuleRules
 
             // --- Link Libraries ---
             
-            // RTAB-Map Libraries (Correct path: Library/Android/libs/arm64-v8a)
+            // Libraries (path: Library/Android/libs/arm64-v8a)
 
             // ---------------------------------------------------------------
             // [關鍵修正] OpenMP Library: 防止 UnsatisfiedLinkError 崩潰
@@ -184,13 +183,20 @@ public class ThirdParty : ModuleRules
             //   libjpeg.a 排在最後就不會被拉到;一旦搬到 OpenCV 之前,兩個都會被拉出來 →
             //   ld.lld: error: duplicate symbol: jpeg_add_quant_table / jpeg_set_defaults / ...
 
-            // ===== markerless 專屬函式庫(RTAB-Map / PCL / Boost / 它們的相依)=====
-            // 共 54 個、約 3.2 GB。使用者沒安裝 markerless 選配包時整段跳過,
+            // ===== markerless 專屬函式庫 =====
+            // 共 61 個(含 g2o 7 個)、約 3.2 GB。使用者沒安裝 markerless 選配包時整段跳過,
             // 連結不會因為找不到檔案而失敗。
             if (bHasMarkerless)
             {
                 PublicAdditionalLibraries.Add(Path.Combine(androidArm64LibPath, "librtabmap_core.a"));
                 PublicAdditionalLibraries.Add(Path.Combine(androidArm64LibPath, "librtabmap_utilite.a"));
+                // g2o(BSD,只用 Eigen;沒有 csparse/cholmod):圖最佳化
+                foreach (string g2oLib in new string[] {
+                    "libg2o_core.a", "libg2o_stuff.a", "libg2o_types_slam2d.a", "libg2o_types_slam3d.a",
+                    "libg2o_types_sba.a", "libg2o_solver_eigen.a", "libg2o_solver_pcg.a" })
+                {
+                    PublicAdditionalLibraries.Add(Path.Combine(androidArm64LibPath, g2oLib));
+                }
                 PublicAdditionalLibraries.Add(Path.Combine(androidArm64LibPath, "libboost_atomic.a"));
                 PublicAdditionalLibraries.Add(Path.Combine(androidArm64LibPath, "libboost_chrono.a"));
                 PublicAdditionalLibraries.Add(Path.Combine(androidArm64LibPath, "libboost_container.a"));
@@ -277,7 +283,7 @@ public class ThirdParty : ModuleRules
             // Prioritize Win64 specific headers (e.g. OpenCV for Windows)
             PublicSystemIncludePaths.Add(Path.Combine(ModuleDirectory, "../../Include/Win64/include"));
             
-            // Fallback to Android headers for libraries that might share headers (like rtabmap if missing in Win64)
+            // Fallback to Android headers for libraries that might share headers (if missing in Win64)
             // Ensure Win64 path is added BEFORE this to avoid platform conflicts for OpenCV etc.
             PublicSystemIncludePaths.Add(Path.Combine(ModuleDirectory, "../../Include/Android/include"));
             PublicSystemIncludePaths.Add(Path.Combine(ModuleDirectory, "../../Include/Android/include/aruco"));
