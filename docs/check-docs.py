@@ -114,7 +114,8 @@ def main():
                 errors.append(f"{rel(page)}：找不到 {name}")
         links = find_links(text)
         for url in re.findall(r"https?://[^\s)>\"'`，。）]+", text):
-            urls.setdefault(url, rel(page))
+            if "<" not in url:  # 含 <版本> 這類佔位文字的不是真的網址
+                urls.setdefault(url, rel(page))
         for link in links:
             if link.startswith(("http://", "https://", "mailto:")):
                 continue

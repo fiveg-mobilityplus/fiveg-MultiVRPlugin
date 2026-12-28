@@ -21,6 +21,7 @@ Unity 的資料夾名稱必須以 `~` 結尾，Unity 才不會把文件和圖片
 | `installation.md` | 環境需求、安裝步驟、目錄結構 | ✓ | ✓ |
 | `headset.md` | 單台頭盔接線與首次定位 | ✓ | ✓ |
 | `multiplayer.md` | 多人同步、場館指令、結束流程 | ✓ | ✓ |
+| `content-server.md` | Content Server 要接收的指令、回報的狀態與範例程式 | | ✓ |
 | `delivery.md` | 打包、權限、場地驗收 | ✓ | ✓ |
 | `troubleshooting.md` | Log 與疑難排解 | ✓ | ✓ |
 | `api.md` | 函式、欄位與資料型別 | ✓ | ✓ |
