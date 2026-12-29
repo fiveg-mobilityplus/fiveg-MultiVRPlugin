@@ -25,8 +25,9 @@
   <path class="wire" d="M253 171V186"/>
   <g class="step">
     <rect x="36" y="190" width="434" height="84" rx="10"/>
-    <text class="name" x="253" y="226">② 指定開發工具路徑</text>
-    <text class="detail" x="253" y="253">Android SDK、對應版本的 NDK、JDK 17</text>
+    <text class="name" x="253" y="216">② 指定開發工具路徑</text>
+    <text class="detail" x="253" y="241">Android SDK、對應版本的 NDK、JDK 17</text>
+    <text class="detail" x="253" y="264">SDK Management → Install Sdk</text>
   </g>
   <path class="wire" d="M253 277V292"/>
   <g class="step">
@@ -38,7 +39,7 @@
   <g class="step">
     <rect x="36" y="402" width="434" height="84" rx="10"/>
     <text class="name" x="253" y="438">④ 打包並安裝到頭盔</text>
-    <text class="detail" x="253" y="465">Platforms → Android → Package Project</text>
+    <text class="detail" x="253" y="465">Platforms → Package Project → Android</text>
   </g>
   <path class="wire" d="M253 489V504"/>
   <g class="step output">
@@ -58,14 +59,14 @@
   <g class="step">
     <rect x="530" y="190" width="434" height="84" rx="10"/>
     <text class="name" x="747" y="216">② 選擇伺服器建置目標</text>
-    <text class="detail" x="747" y="241">Platforms → Windows → Build Target</text>
-    <text class="detail" x="747" y="264">選擇專案的 Server Target</text>
+    <text class="detail" x="747" y="241">Platforms → Package Project</text>
+    <text class="detail" x="747" y="264">選 Windows 與專案的 Server Target</text>
   </g>
   <path class="wire" d="M747 277V292"/>
   <g class="step">
     <rect x="530" y="296" width="434" height="84" rx="10"/>
     <text class="name" x="747" y="332">接著打包 Windows 伺服器</text>
-    <text class="detail" x="747" y="359">Package Project → 選擇輸出目錄</text>
+    <text class="detail" x="747" y="359">按最上面的 Package Project，選輸出目錄</text>
   </g>
   <path class="wire" d="M747 383V398"/>
   <g class="step">

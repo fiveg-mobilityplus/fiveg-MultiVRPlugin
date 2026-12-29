@@ -19,7 +19,7 @@ public:
 	//UPROPERTY(config, EditAnywhere, Category = "MultiVR")
 	//bool IsAutoConnected = true;
 
-	//UPROPERTY(config, EditAnywhere, Category = "MultiVR" , meta = (ToolTip = "ex : ws://192.168.9.223:5000/ " , EditCondition = "IsAutoConnected" , EditConditionHides))
+	//UPROPERTY(config, EditAnywhere, Category = "MultiVR" , meta = (ToolTip = "ex : ws://192.168.1.10:5000/ " , EditCondition = "IsAutoConnected" , EditConditionHides))
 	//FString WebSocketURL = "";
 
 	//UPROPERTY(config, EditAnywhere, Category = "MultiVR", meta = ( EditCondition = "IsAutoConnected", EditConditionHides))

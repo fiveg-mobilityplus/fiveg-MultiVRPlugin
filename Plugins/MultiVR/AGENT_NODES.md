@@ -40,7 +40,7 @@
 4. **WSMessage_CloseGame** → `Quit Game`。
 
 Lobby 啟動遊戲時帶入的命令列範例：
-`-wsserverip=192.168.9.102 -wsport=5000 -mapName=tt -roomId=room1 -serverip=192.168.9.102:7777`
+`-wsserverip=192.168.1.10 -wsport=5000 -mapName=tt -roomId=room1 -serverip=192.168.1.10:7777`
 
 ### B. 遊戲伺服器端（Content Server）：GameMode
 

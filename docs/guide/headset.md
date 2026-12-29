@@ -42,7 +42,7 @@
 
 ```
 StartSystem(
-    IP        = "192.168.9.223",   // 後台電腦的 IP（正式流程由 Lobby 傳入 -wsserverip）
+    IP        = "192.168.1.10",    // 後台電腦的 IP（正式流程由 Lobby 傳入 -wsserverip）
     Port      = "5000",            // 後台的 port（-wsport）
     ClientId  = "",                // 留空：自動用頭盔的 Wi-Fi IP 當頭盔 ID（建議一律留空）
     MapName   = "MapCodeName",     // 場地地圖的代號，要跟後台存的一樣（-mapName）

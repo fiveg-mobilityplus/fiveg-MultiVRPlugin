@@ -1,23 +1,11 @@
-# ============================================================
-# 客戶交付版(UE 5.8.4):無原始碼的 MultiVR 預編譯外掛
-#
-# 內容 = E:\UNREAL\UnrealMultiVR_58\Build\MultiVR_584\MultiVR(匯出腳本的產出)
-# Binaries/ 和 Intermediate/ 一定要進版控:
-# 編好的 DLL、.o/.obj、.precompiled、UHT 標頭都在裡面,少了外掛就不能用。
-# ============================================================
+# 外掛是預編譯版：Binaries/ 和 Intermediate/ 要進版控，少了外掛就不能用。
 .vs/
 *.VC.db
-# 內部變更紀錄,不發布
 CHANGELOG.md
 Saved/
 DerivedDataCache/
 
-# ============================================================
-# markerless 依賴:比照其他分支,從 Google Drive 下載解壓,不進版控
-#
-# ⚠ 交付包裡的 .o 是在 markerless 函式庫存在時編的(WITH_MARKERLESS=1),
-#   要拿這個分支的內容組出完整交付包,得先把 Drive 那包解壓回來,否則客戶端連結會缺符號。
-# ============================================================
+# 需要另外下載的 Android 函式庫，見 docs/guide/installation.md 的安裝步驟 3
 Plugins/MultiVR/Include/Android/include/boost/
 Plugins/MultiVR/Include/Android/include/pcl/
 Plugins/MultiVR/Include/Android/include/rtabmap/

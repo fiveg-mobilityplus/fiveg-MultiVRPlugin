@@ -18,7 +18,7 @@
      "command": "connect",
      "connectData": {
        "roomId": "room1",
-       "ip": "192.168.9.102",
+       "ip": "192.168.1.10",
        "port": 7777,
        "packageName": "com.YourCompany.example",
        "mapName": "tt"
@@ -29,7 +29,7 @@
    Lobby 關閉自己的 WebSocket（讓出共用的 `clientId`），約 3 秒後用 Android Intent 啟動 `packageName` 指定的 Content APK，把參數組成 UE 命令列放進 Intent extra **`cmdline`**（必須全小寫）。效果等同下面這行 adb 指令：
 
    ```bat
-   adb shell "am start -S -n com.YourCompany.example/com.epicgames.unreal.GameActivity --es cmdline '-wsserverip=192.168.9.102 -wsport=5000 -mapName=tt -roomId=room1 -serverip=192.168.9.102:7777'"
+   adb shell "am start -S -n com.YourCompany.example/com.epicgames.unreal.GameActivity --es cmdline '-wsserverip=192.168.1.10 -wsport=5000 -mapName=tt -roomId=room1 -serverip=192.168.1.10:7777'"
    ```
 
    | 參數 | 來源 | 用途 |
