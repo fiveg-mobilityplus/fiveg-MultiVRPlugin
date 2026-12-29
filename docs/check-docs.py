@@ -96,7 +96,7 @@ def check_url(url):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     guide = sorted((DOCS / "guide").glob("*.md"))
-    pages = [ROOT / "README.md", DOCS / "CONTRIBUTING.md", *guide]
+    pages = [ROOT / "README.md", *guide]
     pages += sorted((ROOT / "Plugins" / "MultiVR").glob("*.md"))
     extra = [p for p in [ROOT / "CHANGELOG.md"] if p.exists()]
     extra += sorted((ROOT / ".claude" / "skills" / "install-multivr-sdk").glob("*.md"))

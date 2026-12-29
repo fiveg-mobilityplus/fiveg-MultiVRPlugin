@@ -61,4 +61,3 @@
 | 查功能與參數 | [API](docs/guide/api.md#api-參考) · [事件](docs/guide/events.md#events) · [通訊協定](docs/guide/protocol.md#通訊協定) · [SLAM 定位](docs/guide/slam.md#slam-定位流程) · [效能設定](docs/guide/xr-performance.md#效能設定) · [Meta XR](docs/guide/xr-performance.md#meta-xr-功能) · [Galaxy 素材庫](docs/guide/galaxy.md#galaxy-素材庫) |
 | Lobby（頭盔待機程式） | [下載與安裝](docs/guide/lobby.md#安裝) · [更換背景圖](docs/guide/lobby.md#更換背景圖) · [疑難排解](docs/guide/lobby.md#疑難排解) |
 | 範例專案與 AI agent 安裝 | [下載範例專案](docs/guide/example.md#範例專案) · [請 AI agent 代為安裝](docs/guide/example.md#請-ai-agent-代為安裝) · [手動安裝](docs/guide/example.md#手動安裝) · [給 AI agent 的藍圖節點說明](Plugins/MultiVR/AGENT_NODES.md) |
-| 版本與維護 | [文件維護規範](docs/CONTRIBUTING.md) |
