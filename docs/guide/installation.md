@@ -10,7 +10,7 @@
 | 引擎 BuildId | 引擎的 `Engine\Build\Build.version` 必須加上 [`Plugins/MultiVR/README.md`](../../Plugins/MultiVR/README.md) 指定的 BuildId（見[安裝步驟](#安裝步驟)） |
 | 專案 | **C++ 專案**（純藍圖專案先在編輯器 `Tools → New C++ Class` 隨便加一個 class 就會變成 C++ 專案）；打包 content server 需要 Server Target（`<專案>Server.Target.cs`，見安裝步驟 4） |
 | 目標平台 | Android（arm64-v8a）為主，Win64 可在編輯器內開發；content server 只支援 Win64 |
-| HMD | Meta Quest 3 / 3S / Quest Pro；HTC 裝置走 LBS 模式（`IsHTCLBS`） |
+| HMD | Meta Quest 3 / 3S；HTC 裝置走 LBS 模式（`IsHTCLBS`） |
 | 相依插件 | **Meta XR 插件（`OculusXR` 1.207.0）必須放在專案的 `Plugins` 並啟用**，repo 已附在 `Plugins/MetaXR`，不需要另外向 Meta 下載；`AndroidPermission` 由 MultiVR 自動啟用 |
 | Android | SDK、**NDK r27c**、JDK 17 |
 

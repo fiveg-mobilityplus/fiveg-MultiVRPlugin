@@ -76,7 +76,6 @@ Lobby 啟動遊戲時帶入的命令列範例：
 | `WSSend_Progress` | percent: int32 | 伺服器端回報載入進度（0～100） |
 | `WSSend_GameStatus` | GameStatus: `EGameStatus` | 伺服器端回報遊戲狀態 |
 | `GetZoneState` | pos: Vector → `EMultiVRZoneState` | 該位置相對牆、柱危險區的狀態 |
-| `GetHeadsetIDBySN` | SN: String → String | 以頭盔序號查頭盔 ID，查不到回傳空字串 |
 
 ### 相機畫面（除錯用）
 

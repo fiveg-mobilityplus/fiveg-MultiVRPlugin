@@ -333,7 +333,7 @@ private static final CameraCharacteristics.Key<Integer> KEY_SOURCE =
                         camera.createCaptureSession(config);
                     } catch (CameraAccessException e) {
                         loge(e.getMessage());
-                        CameraBridge.PrintLog("MultiVRJava : eeeeee");
+                        CameraBridge.PrintLog("MultiVRJava : createCaptureSession failed: " + e.getMessage());
                     }
                 }
 
@@ -501,8 +501,6 @@ cameraHandler.postDelayed(() -> {
     //*** WebRTC */
 
 private final VideoSink frameChecker = new VideoSink() {
-    private int times = 0;
-
     @Override
     public void onFrame(VideoFrame frame) {
         // 獲取 I420 數據
@@ -517,11 +515,6 @@ private final VideoSink frameChecker = new VideoSink() {
                 i420.getWidth(),
                 i420.getHeight()
             );
-
-            if (++times % 5 == 0) {
-                CameraBridge.PrintLog("MultiVRJava : 已傳送影格至 Unreal - " 
-                    + i420.getWidth() + "x" + i420.getHeight());
-            }
 
             // 必須釋放，否則會 Memory Leak
             i420.release();
@@ -689,7 +682,6 @@ private final VideoSink frameChecker = new VideoSink() {
     {
         if (peerConnection != null) 
         {
-             CameraBridge.PrintLog("MultiVRJava : >>> CloseWebRTC aaaaaaa <<<");
             // 注意：close() 是非同步通知，dispose() 才是真正釋放
             disposeWebRTC();
 
@@ -724,7 +716,6 @@ private final VideoSink frameChecker = new VideoSink() {
         // dispose() 會釋放 ICE 代理、中斷所有 Transceivers 並釋放網路端口
         if (peerConnection != null) 
         {
-             CameraBridge.PrintLog("MultiVRJava : >>> aaaaaaaaaaaaaaaaaaa <<<");
             // 注意：close() 是非同步通知，dispose() 才是真正釋放
             peerConnection.close();
             CameraBridge.PrintLog("MultiVRJava : >>> PeerConnection Closed <<<");

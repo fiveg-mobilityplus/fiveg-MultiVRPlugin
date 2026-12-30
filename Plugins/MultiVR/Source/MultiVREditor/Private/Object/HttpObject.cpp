@@ -90,7 +90,7 @@ void UHttpObject::SendHttpRequest(FHttpCallbackDelegate Callback, FString URL, E
         {
             if (bWasSuccessful && Response.IsValid())
             {
-                UE_LOG(LogTemp, Log, TEXT("Request Success => %d : %s"), Response->GetResponseCode(), *Response->GetContentAsString());
+                UE_LOG(LogTemp, Log, TEXT("Request Success => %d (%d bytes)"), Response->GetResponseCode(), Response->GetContent().Num());   // 內容可能含登入 Token,不印
 
 
                 if (Response->GetResponseCode() == 200)
@@ -116,7 +116,7 @@ void UHttpObject::SendHttpRequest(FHttpCallbackDelegate Callback, FString URL, E
             {
 				if (Response.IsValid())
 				{
-					UE_LOG(LogTemp, Log, TEXT("Request Failed => %d : %s"), Response->GetResponseCode(), *Response->GetContentAsString());
+					UE_LOG(LogTemp, Log, TEXT("Request Failed => %d (%d bytes)"), Response->GetResponseCode(), Response->GetContent().Num());
 				}
 				else
 				{
@@ -208,7 +208,7 @@ void UHttpObject::DownloadThumbnail(FHttpThumbnailCallbackDelegate Callback, FSt
 			if (bWasSuccessful && Response.IsValid())
 			{
 
-				UE_LOG(LogTemp, Log, TEXT("Thumbnail Request Success => %d : %s"), Response->GetResponseCode(), *Response->GetContentAsString());
+				UE_LOG(LogTemp, Log, TEXT("Thumbnail Request Success => %d (%d bytes)"), Response->GetResponseCode(), Response->GetContent().Num());
 
 
 				if (Response->GetResponseCode() == 200)

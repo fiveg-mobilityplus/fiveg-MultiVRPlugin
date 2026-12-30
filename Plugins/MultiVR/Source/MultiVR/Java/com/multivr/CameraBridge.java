@@ -33,8 +33,6 @@ public class CameraBridge {
     public static void openCameraFromNative() 
     {
        
-        CameraBridge.PrintLog("OpenCame222!!!");
-
         if(IsSingle)
         {
             if (ViewModelSingle != null) 

@@ -65,7 +65,7 @@ void UMultiVREditorSubsystem::HandleLoginResponse(const FString &ResponseJson)
     if (FJsonSerializer::Deserialize(JsonReader, JsonObject))
     {
         Token = JsonObject->GetStringField(TEXT("token"));
-        UE_LOG(LogTemp, Log, TEXT("Handle Login Success => Token : %s"), *Token);
+        UE_LOG(LogTemp, Log, TEXT("Handle Login Success"));
         return;
     }
 

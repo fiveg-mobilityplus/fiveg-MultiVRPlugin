@@ -621,12 +621,12 @@ public:
 	/** 一次設定全部效能參數(log 印一行 [PERFCTRL] 完整設定)。全部用預設值 = 原本行為。
 	 *  bSlamPaused:暫停 SLAM,相機影像直接丟(只靠 Quest 自己追蹤,會漂移)。預設 false。
 	 *  SlamInterval:兩次 SLAM 之間最少幾秒。0 = 不限(約每秒 10 次)。越大越省 CPU 但位置校正越慢,建議 0.3–0.5。
-	 *  PluginLogLevel:0 = 全關、1 = 重要(建議正式上線)、2 = 全部含效能診斷(預設)。
+	 *  PluginLogLevel:0 = 全關、1 = 重要(預設,正式上線用)、2 = 全部含效能與 markerless 診斷。
 	 *  UploadHz:頭盔位置每秒最多上傳幾次。0 = 不限(原本就是 20 次/秒,>= 20 沒有效果)。調低:別人看到你的動作較跳。
 	 *  RemoteHz:其他玩家位置每秒最多處理幾次。0 = 全部處理(伺服器約 66 次/秒)。調低:其他玩家動作較不平滑。 */
 	UFUNCTION(BlueprintCallable, Category = "MultiVR|Performance")
 	void ApplyPerfSettings(bool bSlamPaused = false, float SlamInterval = 0.f,
-		int32 PluginLogLevel = 2, float UploadHz = 0.f, float RemoteHz = 0.f);
+		int32 PluginLogLevel = 1, float UploadHz = 0.f, float RemoteHz = 0.f);
 
 	/** 讀目前全部效能參數(同 ApplyPerfSettings)與網路狀態:
 	 *  Rtt/Server(ms,最近 10 秒):往返 = 送出位置 → 伺服器 → 收到回傳;伺服器停留 = 位置在伺服器裡等批次加處理。還沒有資料時為 0。
@@ -813,61 +813,8 @@ private:
 	FUpdateTextureRegion2D* echoUpdateTextureRegion;
 	TArray<TSharedPtr<IWebSocket>> WebSockets;
 
-	TMap<FString, FString> SNMap = 
-	{ 
-		{"340YC20G7F0K0B" , "A01"},
-		{"340YC20G7F09LS" , "A02"},
-		{"340YC20G7F02SK" , "A03"},
-		{"340YC20G8C0J1V" , "A04"},
-		{"340YC20G7Q05LD" , "A05"},
-		{"340YC20G7C0CPS" , "A06"},
-		{"340YC20G8C0J4Y" , "A07"},
-		{"340YC20G7J0BTQ" , "A08"},
-		{"340YC20G7N03PZ" , "A09"},
-		{"340YC20G8C07SJ" , "A10"},
-		{"340YC20G7Q0C84" , "A11"},
-		{"340YC20G6P00LQ" , "A12"},
-		{"340YC20G7G006W" , "A13"},
-		{"340YC20G7Q03ST" , "A14"},
-		{"340YC20G7F09BL" , "A15"},
-		{"340YC20G7P04GG" , "A16"},
-		{"340YC20G8905DV" , "A17"},
-		{"340YC20G6P00QS" , "A18"},
-		{"340YC20G8C06JR" , "A19"},
-		{"340YC20G7N0KQ6" , "A20"},
-		{"340YC20G7J0DSW" , "A21"},
-		{"340YC20G7F0L99" , "A22"},
-		{"340YC20G8C08CX" , "A23"},
-		{"340YC20G8C0HJD" , "A24"},
-		{"340YC20G8C08CS" , "A25"},
-		{"340YC20G7J0FTD" , "A26"},
-		{"340YC20G8C0HSK" , "A27"},
-		{"340YC20G7N01X9" , "A28"},
-		{"340YC20G7N09ZZ" , "A29"},
-		{"340YC20G7J0FQJ" , "A30"},
-		{"340YC20G7F0CC0" , "A31"},
-		{"340YC20G7Q05XJ" , "A32"},
-		{"340YC20G890TVS" , "A33"},
-		{"340YC10GBX09SJ" , "A34"},
-		{"340YC10GC808YD" , "A35"},
-		{"340YC10GBX118N" , "A36"},
-		{"340YC10GBV07PK" , "A37"},
-		{"340YC10GBW0W4Y" , "A38"},
-		{"340YC10GBX15LH" , "A39"},
-		{"340YC10GC8006V" , "A40"},
-		{"340YC10GC20FJT" , "A41"},
-		{"340YC10GBK18NV" , "A42"},
-		{"340YC10GBX0PG3" , "A43"},
-		{"340YC10GC60PKB" , "A44"},
-		{"340YC10GC40HWG" , "A45"},
-		{"340YC10GC309RQ" , "A46"},
-		{"340YC10GC608LT" , "A47"},
-		{"340YC10GC8086C" , "A48"},
-		{"340YC20G7F0M5M" , "A49"},
-		{"340YC20G8C0LCW" , "A50"},
-		{"2G0YC5ZF9C0CMY" , "B01"}
-	
-	};
+	// 頭盔序號 → 編號，預設沒有資料
+	TMap<FString, FString> SNMap;
 
 	struct FUpdateTextureRegionsData
 	{

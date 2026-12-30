@@ -13,7 +13,6 @@
 | `StartConnectMultiWebSocket(IP, ServerPort, ClientID, RoomID, IsGameServer)` | 建立多條連線（後台 / 多頭盔測試用），存於 `WebSockets` 陣列 |
 | `WebSocketSend(Text)` / `CloseWebSocket()` / `CloseAllWebSockets()` / `IsConnected()` | 基本收送與關閉 |
 | `GetRoomID()` / `GetClientID()` / `GetIsHTCLBS()` | 狀態查詢 |
-| `GetHeadsetIDBySN(SN)` | 以頭盔序號查詢 HeadsetID |
 
 斷線時會自動重試，重連成功走 `WSOnReConnected`。
 
